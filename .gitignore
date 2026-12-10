@@ -1,0 +1,19 @@
+# data, models, secrets
+data/*
+!data/**/.gitkeep
+models/*
+!models/.gitkeep
+.env
+kaggle.json
+mlruns/
+*.zip
+*.parquet
+*.csv
+
+# python / tooling
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+neo4j_data/
