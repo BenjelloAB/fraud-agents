@@ -22,7 +22,7 @@ neo4j_data//models
 kaggle.json
 *.pem
 # --- data and heavy artifacts (live on Drive / local disk, never in git) ---
-data/
+/data/
 models/*
 !models/.gitkeep
 mlruns/
