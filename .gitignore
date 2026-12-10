@@ -16,4 +16,4 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .DS_Store
-neo4j_data/
+neo4j_data//models
