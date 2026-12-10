@@ -1,0 +1,30 @@
+# Neo4j + GDS. Run on your LOCAL machine (Colab cannot run Docker).
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: fraud-neo4j
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7474:7474"   # browser UI, bound to localhost only
+      - "127.0.0.1:7687:7687"   # bolt
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+      NEO4J_PLUGINS: '["graph-data-science"]'
+      NEO4J_server_memory_heap_initial__size: ${NEO4J_HEAP:-1G}
+      NEO4J_server_memory_heap_max__size: ${NEO4J_HEAP:-1G}
+      NEO4J_server_memory_pagecache_size: ${NEO4J_PAGECACHE:-1G}
+    volumes:
+      - neo4j_data:/data
+      - neo4j_plugins:/plugins
+      - ./data/graph_exports:/import:ro
+    mem_limit: ${NEO4J_MEM_LIMIT:-3g}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+volumes:
+  neo4j_data:
+  neo4j_plugins:

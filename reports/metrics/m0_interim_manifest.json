@@ -1,0 +1,26 @@
+[
+  {
+    "source": "train_transaction.csv",
+    "output": "/content/fraud-agents/data/interim/ieee_cis/train_transaction.parquet",
+    "rows": 590540,
+    "columns": 394,
+    "parquet_mb": 78.9,
+    "memory_mb_after_downcast": 905.3
+  },
+  {
+    "source": "train_identity.csv",
+    "output": "/content/fraud-agents/data/interim/ieee_cis/train_identity.parquet",
+    "rows": 144233,
+    "columns": 41,
+    "parquet_mb": 3.7,
+    "memory_mb_after_downcast": 17.0
+  },
+  {
+    "source": "PS_20174392719_1491204439457_log.csv",
+    "output": "/content/fraud-agents/data/interim/paysim/paysim.parquet",
+    "rows": 6362620,
+    "columns": 11,
+    "parquet_mb": 269.5,
+    "memory_mb_after_downcast": 521.5
+  }
+]

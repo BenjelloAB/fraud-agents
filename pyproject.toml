@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud-agents"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.1", "pyarrow", "polars", "pyyaml", "pydantic>=2"]
+
+[project.optional-dependencies]
+data = ["kaggle"]
+ml = ["scikit-learn", "lightgbm", "shap", "pyod"]
+graph = ["neo4j", "graphdatascience"]
+agents = ["langgraph"]
+api = ["fastapi", "uvicorn", "streamlit"]
+track = ["mlflow"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

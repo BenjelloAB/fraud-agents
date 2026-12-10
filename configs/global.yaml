@@ -1,0 +1,18 @@
+seed: 42
+paths:
+  raw_ieee: data/raw/ieee_cis
+  raw_paysim: data/raw/paysim
+  interim: data/interim
+  processed: data/processed
+  splits: data/splits
+  reports: reports
+split:            # time-based, never random
+  train: 0.70
+  val: 0.15
+  test: 0.15
+label_delay:      # PLACEHOLDERS: decided in M1 (D-03), sensitivity tested in M10
+  ieee_cis_seconds: 604800        # 7 days
+  paysim_steps: 72                # 72 hours
+  sensitivity_ieee_seconds: [259200, 1209600]   # 3 d, 14 d
+  sensitivity_paysim_steps: [24, 168]
+snapshot_cadence: null            # decided in M3 (D-13)
