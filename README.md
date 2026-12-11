@@ -1,4 +1,4 @@
-# Project 36: multi-signal fraud detection (agentic)
+# Project 35: multi-signal fraud detection (agentic)
 
 Multi-agent fraud detection (behavioral, graph, risk, arbiter) on IEEE-CIS and PaySim,
 with Neo4j + GDS, LangGraph and human-in-the-loop. See `docs/` for the Master Guide, decisions and registers.
