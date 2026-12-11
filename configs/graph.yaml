@@ -1,0 +1,45 @@
+# Graph model, guardrails and heuristics (M3). Every numeric value is an ASSUMPTION
+# and must be sensitivity-tested in M10. Owner: Agent 3A.
+ieee_cis:
+  nodes:
+    Entity:      {key: uid}
+    Device:      {key: id}
+    EmailDomain: {key: name}
+    Address:     {key: key}
+    Transaction: {key: id, props: [amount, event_time, label_time, is_fraud, split]}
+  relationships:
+    - {type: USED,       from: Entity, to: Device,      props: [first_seen]}
+    - {type: USES_EMAIL, from: Entity, to: EmailDomain, props: [first_seen]}
+    - {type: LOCATED_AT, from: Entity, to: Address,     props: [first_seen]}
+    - {type: MADE,       from: Entity, to: Transaction, props: []}
+  # Contract for the loader (Agent 3B): `first_seen` = min(TransactionDT) at which the
+  # link was observed. Queries only traverse links with first_seen < as_of_time.
+  # Attribute nodes whose degree exceeds the cap are NOT linked (or get is_supernode=true).
+  supernode_max_degree: {EmailDomain: 500, Address: 200, Device: 100}
+  snapshot_cadence_seconds: 604800      # 7 days (D-13)
+paysim:
+  types_included: [TRANSFER, CASH_OUT]  # D-02: keeps 100% of fraud, fits 3 GB container
+  nodes:
+    Account: {key: id, props: [is_merchant]}
+  relationships:
+    - {type: TRANSFER,  from: Account, to: Account, props: [tx_id, step, amount, label_time, is_fraud, split]}
+    - {type: CASH_OUT,  from: Account, to: Account, props: [tx_id, step, amount, label_time, is_fraud, split]}
+  snapshot_cadence_steps: 72            # 3 simulated days (D-13)
+guardrails:
+  min_hops: 1
+  max_hops: 3
+  default_limit: 50
+  max_limit: 200
+  query_timeout_ms: 300
+heuristics:
+  shared_device_ring: {min_entities: 3, min_known_fraud_ratio: 0.25}
+  mule_chain:         {max_delay_steps: 24, min_amount_ratio: 0.70}
+  hub:                {min_in_degree: 15}
+gds:
+  fastrp_dim: 64
+  fastrp_iteration_weights: [0.0, 1.0, 0.7, 0.4]
+  concurrency: 2
+readonly_user:
+  username: reader
+  role: fraud_reader
+  password_env: NEO4J_READER_PASSWORD
