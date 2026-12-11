@@ -1,0 +1,286 @@
+{
+  "name": "baseline_ieee",
+  "dataset": "ieee_cis",
+  "n_features": 434,
+  "best_iteration": 1000,
+  "calibration": {
+    "in_sample_val_brier": {
+      "isotonic": 0.019683954695550378,
+      "sigmoid": 0.020155485464831268
+    },
+    "heldout_half_brier": {
+      "isotonic": 0.021768380002562066,
+      "sigmoid": 0.022172075581027077
+    },
+    "selection_basis": "heldout_half_brier",
+    "method": "isotonic"
+  },
+  "val": {
+    "n": 88581,
+    "n_pos": 3042,
+    "prevalence": 0.03434145019812375,
+    "pr_auc": 0.5921375864046685,
+    "roc_auc": 0.9168312032316036,
+    "brier": 0.019683954695550378,
+    "thresholds": {
+      "thr_p90": 0.6470588235294118,
+      "thr_fpr1": 0.2916666666666667,
+      "thr_cost": 0.027084439723844927,
+      "achieved_val_precision": 0.9026028547439127,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 1191,
+      "val_tp_at_p90": 1075,
+      "achieved_val_fpr_at_fpr1": 0.00997205952840225,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 0.6470588235294118,
+      "tp": 1075,
+      "fp": 116,
+      "fn": 1967,
+      "tn": 85423,
+      "recall": 0.3533859303090072,
+      "precision": 0.9026028547439127,
+      "fpr_legit": 0.0013561065712715838,
+      "alert_rate": 0.013445321231415315,
+      "expected_cost": 382500.843,
+      "expected_cost_per_txn": 4.318091272394757,
+      "cost_if_no_model": 542537.588
+    },
+    "at_fpr1": {
+      "threshold": 0.2916666666666667,
+      "tp": 1571,
+      "fp": 853,
+      "fn": 1471,
+      "tn": 84686,
+      "recall": 0.5164365548980934,
+      "precision": 0.648102310231023,
+      "fpr_legit": 0.00997205952840225,
+      "alert_rate": 0.027364784773258374,
+      "expected_cost": 278206.059,
+      "expected_cost_per_txn": 3.140696752125174,
+      "cost_if_no_model": 542537.588
+    },
+    "at_cost": {
+      "threshold": 0.027084439723844927,
+      "tp": 2558,
+      "fp": 13565,
+      "fn": 484,
+      "tn": 71974,
+      "recall": 0.8408941485864563,
+      "precision": 0.15865533709607393,
+      "fpr_legit": 0.1585826348215434,
+      "alert_rate": 0.18201420169110757,
+      "expected_cost": 147379.961,
+      "expected_cost_per_txn": 1.66378750522121,
+      "cost_if_no_model": 542537.588
+    },
+    "recall_at_90_precision": 0.3533859303090072,
+    "recall_at_1pct_fpr": 0.5164365548980934,
+    "alert_rate": 0.18201420169110757,
+    "fpr_legit": 0.1585826348215434,
+    "expected_cost": 147379.961
+  },
+  "test": {
+    "n": 88581,
+    "n_pos": 3083,
+    "prevalence": 0.03480430340592226,
+    "pr_auc": 0.49564056050963556,
+    "roc_auc": 0.8833212734576222,
+    "brier": 0.022978872218572158,
+    "thresholds": {
+      "thr_p90": 0.6470588235294118,
+      "thr_fpr1": 0.2916666666666667,
+      "thr_cost": 0.027084439723844927,
+      "achieved_val_precision": 0.9026028547439127,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 1191,
+      "val_tp_at_p90": 1075,
+      "achieved_val_fpr_at_fpr1": 0.00997205952840225,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 0.6470588235294118,
+      "tp": 913,
+      "fp": 179,
+      "fn": 2170,
+      "tn": 85319,
+      "recall": 0.2961401232565683,
+      "precision": 0.8360805860805861,
+      "fpr_legit": 0.0020936162249409343,
+      "alert_rate": 0.012327700071121347,
+      "expected_cost": 413134.177,
+      "expected_cost_per_txn": 4.6639141237962995,
+      "cost_if_no_model": 515853.52099999995
+    },
+    "at_fpr1": {
+      "threshold": 0.2916666666666667,
+      "tp": 1357,
+      "fp": 1019,
+      "fn": 1726,
+      "tn": 84479,
+      "recall": 0.4401556925072981,
+      "precision": 0.5711279461279462,
+      "fpr_legit": 0.011918407448127442,
+      "alert_rate": 0.02682290784705524,
+      "expected_cost": 323956.40599999996,
+      "expected_cost_per_txn": 3.6571771147311494,
+      "cost_if_no_model": 515853.52099999995
+    },
+    "at_cost": {
+      "threshold": 0.027084439723844927,
+      "tp": 2426,
+      "fp": 13855,
+      "fn": 657,
+      "tn": 71643,
+      "recall": 0.7868958806357444,
+      "precision": 0.14900804618880903,
+      "fpr_legit": 0.16205057428243935,
+      "alert_rate": 0.18379787990652624,
+      "expected_cost": 162966.688,
+      "expected_cost_per_txn": 1.8397476659780314,
+      "cost_if_no_model": 515853.52099999995
+    },
+    "recall_at_90_precision": 0.2961401232565683,
+    "recall_at_1pct_fpr": 0.4401556925072981,
+    "alert_rate": 0.18379787990652624,
+    "fpr_legit": 0.16205057428243935,
+    "expected_cost": 162966.688,
+    "new_entities_only": {
+      "n": 58442,
+      "n_pos": 2572,
+      "prevalence": 0.044009445261969135,
+      "pr_auc": 0.5009075921253178,
+      "roc_auc": 0.8642015449940583,
+      "brier": 0.02891895708234185,
+      "thresholds": {
+        "thr_p90": 0.6470588235294118,
+        "thr_fpr1": 0.2916666666666667,
+        "thr_cost": 0.027084439723844927,
+        "achieved_val_precision": 0.9026028547439127,
+        "p90_met_on_val": true,
+        "val_alerts_at_p90": 1191,
+        "val_tp_at_p90": 1075,
+        "achieved_val_fpr_at_fpr1": 0.00997205952840225,
+        "cost_params": {
+          "fn_cost_base": 15.0,
+          "fp_cost": 5.0
+        }
+      },
+      "at_p90": {
+        "threshold": 0.6470588235294118,
+        "tp": 826,
+        "fp": 175,
+        "fn": 1746,
+        "tn": 55695,
+        "recall": 0.32115085536547433,
+        "precision": 0.8251748251748252,
+        "fpr_legit": 0.003132271344191874,
+        "alert_rate": 0.017128092809965436,
+        "expected_cost": 347662.061,
+        "expected_cost_per_txn": 5.94883920810376,
+        "cost_if_no_model": 443796.131
+      },
+      "at_fpr1": {
+        "threshold": 0.2916666666666667,
+        "tp": 1192,
+        "fp": 981,
+        "fn": 1380,
+        "tn": 54889,
+        "recall": 0.463452566096423,
+        "precision": 0.548550391164289,
+        "fpr_legit": 0.017558618220869876,
+        "alert_rate": 0.03718216351254235,
+        "expected_cost": 274379.58499999996,
+        "expected_cost_per_txn": 4.694904092946853,
+        "cost_if_no_model": 443796.131
+      },
+      "at_cost": {
+        "threshold": 0.027084439723844927,
+        "tp": 2042,
+        "fp": 12567,
+        "fn": 530,
+        "tn": 43303,
+        "recall": 0.7939346811819595,
+        "precision": 0.13977684988705594,
+        "fpr_legit": 0.22493287989976732,
+        "alert_rate": 0.24997433352725779,
+        "expected_cost": 142685.865,
+        "expected_cost_per_txn": 2.4414952431470516,
+        "cost_if_no_model": 443796.131
+      },
+      "recall_at_90_precision": 0.32115085536547433,
+      "recall_at_1pct_fpr": 0.463452566096423,
+      "alert_rate": 0.24997433352725779,
+      "fpr_legit": 0.22493287989976732,
+      "expected_cost": 142685.865,
+      "share_of_test_rows": 0.6597577358575767
+    },
+    "bootstrap_ci_95": {
+      "unit": "time block = day_idx",
+      "n_boot": 500,
+      "pr_auc": [
+        0.45510904829454907,
+        0.5333753404529639
+      ],
+      "brier": [
+        0.021370932184940038,
+        0.024629027907838368
+      ],
+      "recall_at_90_precision": [
+        0.2599400738189599,
+        0.33307427575374793
+      ]
+    }
+  },
+  "split": {
+    "val_start": 10438003,
+    "test_start": 13151880,
+    "row_counts": {
+      "train": 413378,
+      "val": 88581,
+      "test": 88581
+    },
+    "fraud_counts": {
+      "train": 14538,
+      "val": 3042,
+      "test": 3083
+    }
+  },
+  "entity_diagnostics": {
+    "n_transactions": 590540,
+    "n_unique_uid": 217850,
+    "tx_per_entity": {
+      "mean": 2.7107642873536837,
+      "median": 1.0,
+      "p95": 9.0,
+      "max": 1414
+    },
+    "singleton_share_entities": 0.5748083543722745,
+    "singleton_share_transactions": 0.21204660141565346,
+    "n_multi_tx_entities": 92628,
+    "purity": {
+      "email_consistent": 0.7144060111413395,
+      "device_consistent": 0.9090663730189575,
+      "both_consistent": 0.6922528824977329,
+      "device_nan_share": 0.7990551021099332,
+      "note": "high NaN share makes device consistency optimistic (NaNs are ignored by nunique)"
+    },
+    "fraud_concentration": {
+      "top1pct_entities": 2179,
+      "share_of_fraud_in_top1pct_entities": 0.6451628514736486,
+      "share_of_txns_in_top1pct_entities": 0.039379212246418535,
+      "entities_with_any_fraud": 8116
+    },
+    "fraud_label_homogeneity": {
+      "multi_tx_entities_with_fraud": 5102,
+      "share_all_txns_fraud": 0.39004312034496275
+    }
+  }
+}

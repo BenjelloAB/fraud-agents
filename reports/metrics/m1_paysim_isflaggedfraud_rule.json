@@ -1,0 +1,15 @@
+{
+  "threshold": 0.5,
+  "tp": 13,
+  "fp": 0,
+  "fn": 3997,
+  "tn": 951734,
+  "recall": 0.0032418952618453864,
+  "precision": 1.0,
+  "fpr_legit": 0.0,
+  "alert_rate": 1.3601968728027588e-05,
+  "expected_cost": 6252915681.139999,
+  "expected_cost_per_txn": 6542.458734912278,
+  "cost_if_no_model": 6323867920.259999,
+  "note": "trivial isFlaggedFraud rule on test (no fitting)"
+}
