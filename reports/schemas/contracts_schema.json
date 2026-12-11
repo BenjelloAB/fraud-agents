@@ -1,0 +1,1672 @@
+{
+  "description": "fraud-agents frozen contracts (pydantic v2)",
+  "literals": {
+    "ActionName": [
+      "APPROVE",
+      "CHALLENGE",
+      "HOLD",
+      "BLOCK"
+    ],
+    "DatasetName": [
+      "ieee",
+      "paysim"
+    ],
+    "SuspiciousPattern": [
+      "none",
+      "shared_device_ring",
+      "mule_chain",
+      "hub"
+    ],
+    "ToolName": [
+      "behavior_analyst",
+      "graph_detector",
+      "risk_evaluator",
+      "arbiter_decide",
+      "retrieve_similar_cases"
+    ]
+  },
+  "schemas": {
+    "BehaviorEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_ratio_to_max": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Ratio To Max"
+        },
+        "amount_zscore": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Zscore"
+        },
+        "anomaly_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Anomaly Score",
+          "type": "number"
+        },
+        "as_of_time": {
+          "minimum": 0,
+          "title": "As Of Time",
+          "type": "integer"
+        },
+        "behavior_prob": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Behavior Prob",
+          "type": "number"
+        },
+        "data_quality_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Data Quality Flags",
+          "type": "array"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "has_history": {
+          "default": true,
+          "title": "Has History",
+          "type": "boolean"
+        },
+        "new_address": {
+          "default": false,
+          "title": "New Address",
+          "type": "boolean"
+        },
+        "new_device": {
+          "default": false,
+          "title": "New Device",
+          "type": "boolean"
+        },
+        "new_email": {
+          "default": false,
+          "title": "New Email",
+          "type": "boolean"
+        },
+        "time_since_last_tx": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Since Last Tx"
+        },
+        "top_shap_features": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Top Shap Features",
+          "type": "array"
+        },
+        "unusual_hour": {
+          "default": false,
+          "title": "Unusual Hour",
+          "type": "boolean"
+        },
+        "velocity_1h": {
+          "minimum": 0,
+          "title": "Velocity 1H",
+          "type": "integer"
+        },
+        "velocity_24h": {
+          "minimum": 0,
+          "title": "Velocity 24H",
+          "type": "integer"
+        },
+        "velocity_7d": {
+          "minimum": 0,
+          "title": "Velocity 7D",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity_id",
+        "velocity_1h",
+        "velocity_24h",
+        "velocity_7d",
+        "anomaly_score",
+        "behavior_prob",
+        "as_of_time"
+      ],
+      "title": "BehaviorEvidence",
+      "type": "object"
+    },
+    "Case": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "minimum": 0.0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "counterparty_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Counterparty Id"
+        },
+        "dataset": {
+          "enum": [
+            "ieee",
+            "paysim"
+          ],
+          "title": "Dataset",
+          "type": "string"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "event_time": {
+          "minimum": 0,
+          "title": "Event Time",
+          "type": "integer"
+        },
+        "normalized_categoricals": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Normalized Categoricals",
+          "type": "object"
+        },
+        "raw_features_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Features Ref"
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Id"
+        },
+        "transaction_id": {
+          "title": "Transaction Id",
+          "type": "string"
+        },
+        "untrusted_free_text": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Untrusted Free Text",
+          "type": "object"
+        }
+      },
+      "required": [
+        "case_id",
+        "dataset",
+        "transaction_id",
+        "entity_id",
+        "amount",
+        "event_time"
+      ],
+      "title": "Case",
+      "type": "object"
+    },
+    "CaseRecord": {
+      "$defs": {
+        "BehaviorEvidence": {
+          "additionalProperties": false,
+          "properties": {
+            "amount_ratio_to_max": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Amount Ratio To Max"
+            },
+            "amount_zscore": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Amount Zscore"
+            },
+            "anomaly_score": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Anomaly Score",
+              "type": "number"
+            },
+            "as_of_time": {
+              "minimum": 0,
+              "title": "As Of Time",
+              "type": "integer"
+            },
+            "behavior_prob": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Behavior Prob",
+              "type": "number"
+            },
+            "data_quality_flags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Data Quality Flags",
+              "type": "array"
+            },
+            "entity_id": {
+              "title": "Entity Id",
+              "type": "string"
+            },
+            "has_history": {
+              "default": true,
+              "title": "Has History",
+              "type": "boolean"
+            },
+            "new_address": {
+              "default": false,
+              "title": "New Address",
+              "type": "boolean"
+            },
+            "new_device": {
+              "default": false,
+              "title": "New Device",
+              "type": "boolean"
+            },
+            "new_email": {
+              "default": false,
+              "title": "New Email",
+              "type": "boolean"
+            },
+            "time_since_last_tx": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Time Since Last Tx"
+            },
+            "top_shap_features": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "title": "Top Shap Features",
+              "type": "array"
+            },
+            "unusual_hour": {
+              "default": false,
+              "title": "Unusual Hour",
+              "type": "boolean"
+            },
+            "velocity_1h": {
+              "minimum": 0,
+              "title": "Velocity 1H",
+              "type": "integer"
+            },
+            "velocity_24h": {
+              "minimum": 0,
+              "title": "Velocity 24H",
+              "type": "integer"
+            },
+            "velocity_7d": {
+              "minimum": 0,
+              "title": "Velocity 7D",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "entity_id",
+            "velocity_1h",
+            "velocity_24h",
+            "velocity_7d",
+            "anomaly_score",
+            "behavior_prob",
+            "as_of_time"
+          ],
+          "title": "BehaviorEvidence",
+          "type": "object"
+        },
+        "Decision": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "APPROVE",
+                "CHALLENGE",
+                "HOLD",
+                "BLOCK"
+              ],
+              "title": "Action",
+              "type": "string"
+            },
+            "cited_evidence_fields": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Cited Evidence Fields",
+              "type": "array"
+            },
+            "human_outcome": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "approved",
+                    "rejected",
+                    "timeout_challenge"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Human Outcome"
+            },
+            "human_required": {
+              "default": false,
+              "title": "Human Required",
+              "type": "boolean"
+            },
+            "justification": {
+              "title": "Justification",
+              "type": "string"
+            },
+            "override_flag": {
+              "default": false,
+              "title": "Override Flag",
+              "type": "boolean"
+            },
+            "override_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Override Reason"
+            },
+            "plan_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Plan Id"
+            },
+            "prompt_version": {
+              "default": "v1",
+              "title": "Prompt Version",
+              "type": "string"
+            },
+            "status": {
+              "default": "ok",
+              "enum": [
+                "ok",
+                "degraded",
+                "pending_human"
+              ],
+              "title": "Status",
+              "type": "string"
+            },
+            "trace_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Trace Id"
+            }
+          },
+          "required": [
+            "action",
+            "justification"
+          ],
+          "title": "Decision",
+          "type": "object"
+        },
+        "GraphEvidence": {
+          "additionalProperties": false,
+          "properties": {
+            "as_of_time": {
+              "minimum": 0,
+              "title": "As Of Time",
+              "type": "integer"
+            },
+            "community_fraud_rate": {
+              "default": 0.0,
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Community Fraud Rate",
+              "type": "number"
+            },
+            "community_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Community Id"
+            },
+            "component_fraud_ratio": {
+              "default": 0.0,
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Component Fraud Ratio",
+              "type": "number"
+            },
+            "component_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Component Id"
+            },
+            "component_size": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Component Size",
+              "type": "integer"
+            },
+            "embedding_similarity_to_fraud": {
+              "anyOf": [
+                {
+                  "maximum": 1.0,
+                  "minimum": -1.0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Embedding Similarity To Fraud"
+            },
+            "entity_id": {
+              "title": "Entity Id",
+              "type": "string"
+            },
+            "entity_is_new": {
+              "default": false,
+              "title": "Entity Is New",
+              "type": "boolean"
+            },
+            "hops_to_known_fraud": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Hops To Known Fraud"
+            },
+            "in_degree": {
+              "default": 0,
+              "minimum": 0,
+              "title": "In Degree",
+              "type": "integer"
+            },
+            "known_fraud_neighbors_1hop": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Known Fraud Neighbors 1Hop",
+              "type": "integer"
+            },
+            "known_fraud_neighbors_2hop": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Known Fraud Neighbors 2Hop",
+              "type": "integer"
+            },
+            "pagerank": {
+              "default": 0.0,
+              "minimum": 0.0,
+              "title": "Pagerank",
+              "type": "number"
+            },
+            "snapshot_id": {
+              "title": "Snapshot Id",
+              "type": "string"
+            },
+            "suspicious_pattern": {
+              "default": "none",
+              "enum": [
+                "none",
+                "shared_device_ring",
+                "mule_chain",
+                "hub"
+              ],
+              "title": "Suspicious Pattern",
+              "type": "string"
+            }
+          },
+          "required": [
+            "entity_id",
+            "snapshot_id",
+            "as_of_time"
+          ],
+          "title": "GraphEvidence",
+          "type": "object"
+        },
+        "Plan": {
+          "additionalProperties": false,
+          "properties": {
+            "plan": {
+              "items": {
+                "$ref": "#/$defs/Step"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "title": "Plan",
+              "type": "array"
+            },
+            "plan_id": {
+              "title": "Plan Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "plan"
+          ],
+          "title": "Plan",
+          "type": "object"
+        },
+        "RiskAssessment": {
+          "additionalProperties": false,
+          "properties": {
+            "cost_margin_to_second_best": {
+              "minimum": 0.0,
+              "title": "Cost Margin To Second Best",
+              "type": "number"
+            },
+            "cost_matrix_version": {
+              "default": "v1",
+              "title": "Cost Matrix Version",
+              "type": "string"
+            },
+            "cost_optimal_action": {
+              "enum": [
+                "APPROVE",
+                "CHALLENGE",
+                "HOLD",
+                "BLOCK"
+              ],
+              "title": "Cost Optimal Action",
+              "type": "string"
+            },
+            "expected_cost_by_action": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "propertyNames": {
+                "enum": [
+                  "APPROVE",
+                  "CHALLENGE",
+                  "HOLD",
+                  "BLOCK"
+                ]
+              },
+              "title": "Expected Cost By Action",
+              "type": "object"
+            },
+            "mode": {
+              "enum": [
+                "full",
+                "behavior_only"
+              ],
+              "title": "Mode",
+              "type": "string"
+            },
+            "model_version": {
+              "title": "Model Version",
+              "type": "string"
+            },
+            "p_fraud": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "P Fraud",
+              "type": "number"
+            },
+            "shap_by_family": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "title": "Shap By Family",
+              "type": "object"
+            },
+            "top_shap_features": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "title": "Top Shap Features",
+              "type": "array"
+            }
+          },
+          "required": [
+            "p_fraud",
+            "mode",
+            "expected_cost_by_action",
+            "cost_optimal_action",
+            "cost_margin_to_second_best",
+            "model_version"
+          ],
+          "title": "RiskAssessment",
+          "type": "object"
+        },
+        "Step": {
+          "additionalProperties": false,
+          "properties": {
+            "args": {
+              "additionalProperties": true,
+              "title": "Args",
+              "type": "object"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "step": {
+              "minimum": 1,
+              "title": "Step",
+              "type": "integer"
+            },
+            "tool": {
+              "enum": [
+                "behavior_analyst",
+                "graph_detector",
+                "risk_evaluator",
+                "arbiter_decide",
+                "retrieve_similar_cases"
+              ],
+              "title": "Tool",
+              "type": "string"
+            }
+          },
+          "required": [
+            "step",
+            "description",
+            "tool"
+          ],
+          "title": "Step",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "analyst_label": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analyst Label"
+        },
+        "behavior_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BehaviorEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "dataset": {
+          "enum": [
+            "ieee",
+            "paysim"
+          ],
+          "title": "Dataset",
+          "type": "string"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "decision_time": {
+          "title": "Decision Time",
+          "type": "integer"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "event_time": {
+          "title": "Event Time",
+          "type": "integer"
+        },
+        "graph_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GraphEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "label_time": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Time"
+        },
+        "model_version": {
+          "default": "v1",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prompt_version": {
+          "default": "v1",
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "risk_assessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RiskAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "transaction_id": {
+          "title": "Transaction Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "dataset",
+        "transaction_id",
+        "entity_id",
+        "event_time",
+        "decision_time"
+      ],
+      "title": "CaseRecord",
+      "type": "object"
+    },
+    "Decision": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "APPROVE",
+            "CHALLENGE",
+            "HOLD",
+            "BLOCK"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "cited_evidence_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cited Evidence Fields",
+          "type": "array"
+        },
+        "human_outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "approved",
+                "rejected",
+                "timeout_challenge"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Outcome"
+        },
+        "human_required": {
+          "default": false,
+          "title": "Human Required",
+          "type": "boolean"
+        },
+        "justification": {
+          "title": "Justification",
+          "type": "string"
+        },
+        "override_flag": {
+          "default": false,
+          "title": "Override Flag",
+          "type": "boolean"
+        },
+        "override_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Override Reason"
+        },
+        "plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Id"
+        },
+        "prompt_version": {
+          "default": "v1",
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "status": {
+          "default": "ok",
+          "enum": [
+            "ok",
+            "degraded",
+            "pending_human"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Id"
+        }
+      },
+      "required": [
+        "action",
+        "justification"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "GraphEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of_time": {
+          "minimum": 0,
+          "title": "As Of Time",
+          "type": "integer"
+        },
+        "community_fraud_rate": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Community Fraud Rate",
+          "type": "number"
+        },
+        "community_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Community Id"
+        },
+        "component_fraud_ratio": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Component Fraud Ratio",
+          "type": "number"
+        },
+        "component_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Component Id"
+        },
+        "component_size": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Component Size",
+          "type": "integer"
+        },
+        "embedding_similarity_to_fraud": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": -1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Embedding Similarity To Fraud"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "entity_is_new": {
+          "default": false,
+          "title": "Entity Is New",
+          "type": "boolean"
+        },
+        "hops_to_known_fraud": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hops To Known Fraud"
+        },
+        "in_degree": {
+          "default": 0,
+          "minimum": 0,
+          "title": "In Degree",
+          "type": "integer"
+        },
+        "known_fraud_neighbors_1hop": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Known Fraud Neighbors 1Hop",
+          "type": "integer"
+        },
+        "known_fraud_neighbors_2hop": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Known Fraud Neighbors 2Hop",
+          "type": "integer"
+        },
+        "pagerank": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Pagerank",
+          "type": "number"
+        },
+        "snapshot_id": {
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "suspicious_pattern": {
+          "default": "none",
+          "enum": [
+            "none",
+            "shared_device_ring",
+            "mule_chain",
+            "hub"
+          ],
+          "title": "Suspicious Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_id",
+        "snapshot_id",
+        "as_of_time"
+      ],
+      "title": "GraphEvidence",
+      "type": "object"
+    },
+    "Plan": {
+      "$defs": {
+        "Step": {
+          "additionalProperties": false,
+          "properties": {
+            "args": {
+              "additionalProperties": true,
+              "title": "Args",
+              "type": "object"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "step": {
+              "minimum": 1,
+              "title": "Step",
+              "type": "integer"
+            },
+            "tool": {
+              "enum": [
+                "behavior_analyst",
+                "graph_detector",
+                "risk_evaluator",
+                "arbiter_decide",
+                "retrieve_similar_cases"
+              ],
+              "title": "Tool",
+              "type": "string"
+            }
+          },
+          "required": [
+            "step",
+            "description",
+            "tool"
+          ],
+          "title": "Step",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Plan",
+          "type": "array"
+        },
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "title": "Plan",
+      "type": "object"
+    },
+    "RiskAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_margin_to_second_best": {
+          "minimum": 0.0,
+          "title": "Cost Margin To Second Best",
+          "type": "number"
+        },
+        "cost_matrix_version": {
+          "default": "v1",
+          "title": "Cost Matrix Version",
+          "type": "string"
+        },
+        "cost_optimal_action": {
+          "enum": [
+            "APPROVE",
+            "CHALLENGE",
+            "HOLD",
+            "BLOCK"
+          ],
+          "title": "Cost Optimal Action",
+          "type": "string"
+        },
+        "expected_cost_by_action": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "APPROVE",
+              "CHALLENGE",
+              "HOLD",
+              "BLOCK"
+            ]
+          },
+          "title": "Expected Cost By Action",
+          "type": "object"
+        },
+        "mode": {
+          "enum": [
+            "full",
+            "behavior_only"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "model_version": {
+          "title": "Model Version",
+          "type": "string"
+        },
+        "p_fraud": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "P Fraud",
+          "type": "number"
+        },
+        "shap_by_family": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Shap By Family",
+          "type": "object"
+        },
+        "top_shap_features": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Top Shap Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "p_fraud",
+        "mode",
+        "expected_cost_by_action",
+        "cost_optimal_action",
+        "cost_margin_to_second_best",
+        "model_version"
+      ],
+      "title": "RiskAssessment",
+      "type": "object"
+    },
+    "SimilarCaseItem": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "APPROVE",
+            "CHALLENGE",
+            "HOLD",
+            "BLOCK"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "fraud",
+            "legit",
+            "unknown"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "matched_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Fields",
+          "type": "array"
+        },
+        "quoted_analyst_note": {
+          "anyOf": [
+            {
+              "maxLength": 220,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Analyst Note"
+        },
+        "similarity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Similarity",
+          "type": "number"
+        },
+        "time_bucket": {
+          "title": "Time Bucket",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "similarity",
+        "label",
+        "action",
+        "time_bucket"
+      ],
+      "title": "SimilarCaseItem",
+      "type": "object"
+    },
+    "SimilarCasesCard": {
+      "$defs": {
+        "SimilarCaseItem": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "APPROVE",
+                "CHALLENGE",
+                "HOLD",
+                "BLOCK"
+              ],
+              "title": "Action",
+              "type": "string"
+            },
+            "case_id": {
+              "title": "Case Id",
+              "type": "string"
+            },
+            "label": {
+              "enum": [
+                "fraud",
+                "legit",
+                "unknown"
+              ],
+              "title": "Label",
+              "type": "string"
+            },
+            "matched_fields": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Matched Fields",
+              "type": "array"
+            },
+            "quoted_analyst_note": {
+              "anyOf": [
+                {
+                  "maxLength": 220,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Quoted Analyst Note"
+            },
+            "similarity": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Similarity",
+              "type": "number"
+            },
+            "time_bucket": {
+              "title": "Time Bucket",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "similarity",
+            "label",
+            "action",
+            "time_bucket"
+          ],
+          "title": "SimilarCaseItem",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "as_of_time": {
+          "minimum": 0,
+          "title": "As Of Time",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/SimilarCaseItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "retriever": {
+          "title": "Retriever",
+          "type": "string"
+        }
+      },
+      "required": [
+        "as_of_time",
+        "retriever"
+      ],
+      "title": "SimilarCasesCard",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "step": {
+          "minimum": 1,
+          "title": "Step",
+          "type": "integer"
+        },
+        "tool": {
+          "enum": [
+            "behavior_analyst",
+            "graph_detector",
+            "risk_evaluator",
+            "arbiter_decide",
+            "retrieve_similar_cases"
+          ],
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "description",
+        "tool"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "ToolError": {
+      "additionalProperties": false,
+      "properties": {
+        "error_type": {
+          "title": "Error Type",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "error_type",
+        "message"
+      ],
+      "title": "ToolError",
+      "type": "object"
+    },
+    "TraceEvent": {
+      "properties": {
+        "agent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "llm_call",
+            "tool_call",
+            "validation",
+            "guardrail_trip",
+            "interrupt",
+            "resume",
+            "override",
+            "fallback"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "latency_ms": {
+          "default": 0.0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "payload_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payload Ref"
+        },
+        "tokens_in": {
+          "default": 0,
+          "title": "Tokens In",
+          "type": "integer"
+        },
+        "tokens_out": {
+          "default": 0,
+          "title": "Tokens Out",
+          "type": "integer"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool"
+        },
+        "trace_id": {
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "ts": {
+          "title": "Ts",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "node",
+        "event_type"
+      ],
+      "title": "TraceEvent",
+      "type": "object"
+    }
+  }
+}
