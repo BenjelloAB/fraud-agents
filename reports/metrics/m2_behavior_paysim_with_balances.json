@@ -1,0 +1,302 @@
+{
+  "tag": "paysim_with_bal",
+  "calibration": "isotonic",
+  "val_brier": 0.0,
+  "best_iteration": 15,
+  "val": {
+    "n": 973173,
+    "n_pos": 570,
+    "prevalence": 0.0005857129205187567,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "brier": 0.0,
+    "thresholds": {
+      "thr_p90": 1.0,
+      "thr_fpr1": 1.0,
+      "thr_cost": 1.0,
+      "achieved_val_precision": 1.0,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 570,
+      "val_tp_at_p90": 570,
+      "achieved_val_fpr_at_fpr1": 0.0,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 1.0,
+      "tp": 570,
+      "fp": 0,
+      "fn": 0,
+      "tn": 972603,
+      "recall": 1.0,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.0005857129205187567,
+      "expected_cost": 0.0,
+      "expected_cost_per_txn": 0.0,
+      "cost_if_no_model": 769759147.32
+    },
+    "at_fpr1": {
+      "threshold": 1.0,
+      "tp": 570,
+      "fp": 0,
+      "fn": 0,
+      "tn": 972603,
+      "recall": 1.0,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.0005857129205187567,
+      "expected_cost": 0.0,
+      "expected_cost_per_txn": 0.0,
+      "cost_if_no_model": 769759147.32
+    },
+    "at_cost": {
+      "threshold": 1.0,
+      "tp": 570,
+      "fp": 0,
+      "fn": 0,
+      "tn": 972603,
+      "recall": 1.0,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.0005857129205187567,
+      "expected_cost": 0.0,
+      "expected_cost_per_txn": 0.0,
+      "cost_if_no_model": 769759147.32
+    },
+    "recall_at_90_precision": 1.0,
+    "recall_at_1pct_fpr": 1.0,
+    "alert_rate": 0.0005857129205187567,
+    "fpr_legit": 0.0,
+    "expected_cost": 0.0
+  },
+  "test": {
+    "n": 955744,
+    "n_pos": 4010,
+    "prevalence": 0.004195684199953125,
+    "pr_auc": 0.9995033394933666,
+    "roc_auc": 0.9997506234413965,
+    "brier": 2.092610573542706e-06,
+    "thresholds": {
+      "thr_p90": 1.0,
+      "thr_fpr1": 1.0,
+      "thr_cost": 1.0,
+      "achieved_val_precision": 1.0,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 570,
+      "val_tp_at_p90": 570,
+      "achieved_val_fpr_at_fpr1": 0.0,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 1.0,
+      "tp": 4008,
+      "fp": 0,
+      "fn": 2,
+      "tn": 951734,
+      "recall": 0.9995012468827931,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.0041935915893795825,
+      "expected_cost": 752949.3,
+      "expected_cost_per_txn": 0.7878148332607896,
+      "cost_if_no_model": 6323867920.259999
+    },
+    "at_fpr1": {
+      "threshold": 1.0,
+      "tp": 4008,
+      "fp": 0,
+      "fn": 2,
+      "tn": 951734,
+      "recall": 0.9995012468827931,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.0041935915893795825,
+      "expected_cost": 752949.3,
+      "expected_cost_per_txn": 0.7878148332607896,
+      "cost_if_no_model": 6323867920.259999
+    },
+    "at_cost": {
+      "threshold": 1.0,
+      "tp": 4008,
+      "fp": 0,
+      "fn": 2,
+      "tn": 951734,
+      "recall": 0.9995012468827931,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.0041935915893795825,
+      "expected_cost": 752949.3,
+      "expected_cost_per_txn": 0.7878148332607896,
+      "cost_if_no_model": 6323867920.259999
+    },
+    "recall_at_90_precision": 0.9995012468827931,
+    "recall_at_1pct_fpr": 0.9995012468827931,
+    "alert_rate": 0.0041935915893795825,
+    "fpr_legit": 0.0,
+    "expected_cost": 752949.3
+  },
+  "test_new_entities_only": {
+    "n": 953852,
+    "n_pos": 3998,
+    "prevalence": 0.004191425923518534,
+    "pr_auc": 0.99950184663628,
+    "roc_auc": 0.9997498749374687,
+    "brier": 2.0967613424304818e-06,
+    "thresholds": {
+      "thr_p90": 1.0,
+      "thr_fpr1": 1.0,
+      "thr_cost": 1.0,
+      "achieved_val_precision": 1.0,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 570,
+      "val_tp_at_p90": 570,
+      "achieved_val_fpr_at_fpr1": 0.0,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 1.0,
+      "tp": 3996,
+      "fp": 0,
+      "fn": 2,
+      "tn": 949854,
+      "recall": 0.9994997498749375,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.004189329162176103,
+      "expected_cost": 752949.3,
+      "expected_cost_per_txn": 0.7893774925250459,
+      "cost_if_no_model": 6309735545.309999
+    },
+    "at_fpr1": {
+      "threshold": 1.0,
+      "tp": 3996,
+      "fp": 0,
+      "fn": 2,
+      "tn": 949854,
+      "recall": 0.9994997498749375,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.004189329162176103,
+      "expected_cost": 752949.3,
+      "expected_cost_per_txn": 0.7893774925250459,
+      "cost_if_no_model": 6309735545.309999
+    },
+    "at_cost": {
+      "threshold": 1.0,
+      "tp": 3996,
+      "fp": 0,
+      "fn": 2,
+      "tn": 949854,
+      "recall": 0.9994997498749375,
+      "precision": 1.0,
+      "fpr_legit": 0.0,
+      "alert_rate": 0.004189329162176103,
+      "expected_cost": 752949.3,
+      "expected_cost_per_txn": 0.7893774925250459,
+      "cost_if_no_model": 6309735545.309999
+    },
+    "recall_at_90_precision": 0.9994997498749375,
+    "recall_at_1pct_fpr": 0.9994997498749375,
+    "alert_rate": 0.004189329162176103,
+    "fpr_legit": 0.0,
+    "expected_cost": 752949.3
+  },
+  "lift_vs_m1": {
+    "delta_pr_auc": 0.0,
+    "delta_recall_at_90_precision": 0.0,
+    "delta_fpr_legit": 0.0,
+    "delta_brier": 0.0
+  },
+  "top_features_gain": [
+    [
+      "orig_balance_error",
+      25945014.251094818
+    ],
+    [
+      "newbalanceOrig",
+      11348417.497009277
+    ],
+    [
+      "amount",
+      619699.7604885101
+    ],
+    [
+      "dest_balance_error",
+      254643.06147766113
+    ],
+    [
+      "oldbalanceDest",
+      223916.33756256104
+    ],
+    [
+      "oldbalanceOrg",
+      185159.17704200745
+    ],
+    [
+      "newbalanceDest",
+      51640.90210342407
+    ],
+    [
+      "step",
+      44890.79348754883
+    ],
+    [
+      "amount_to_orig_balance_ratio",
+      27462.74220275879
+    ],
+    [
+      "dest_age_steps",
+      21693.911516189575
+    ],
+    [
+      "hour",
+      21504.96741104126
+    ],
+    [
+      "type",
+      16938.364135742188
+    ],
+    [
+      "dest_in_degree_so_far",
+      9863.846878051758
+    ],
+    [
+      "velocity_1h",
+      0.0
+    ],
+    [
+      "velocity_24h",
+      0.0
+    ],
+    [
+      "velocity_7d",
+      0.0
+    ],
+    [
+      "amount_sum_24h",
+      0.0
+    ],
+    [
+      "prior_count",
+      0.0
+    ],
+    [
+      "has_history",
+      0.0
+    ],
+    [
+      "amount_zscore",
+      0.0
+    ]
+  ],
+  "note": "PaySim est SYNTH\u00c3\u2030TIQUE ; with_bal = fuite via les soldes."
+}

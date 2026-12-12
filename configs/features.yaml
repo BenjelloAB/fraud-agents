@@ -1,0 +1,18 @@
+min_history_for_zscore: 3
+unusual_hour: {min_prior: 5, max_share: 0.05}
+features:
+  - {name: velocity_1h,  dataset: ieee,   entity_key: entity_id, window: 3600s,   min_history_for_zscore: 3, leakage_group: standard}
+  - {name: velocity_24h, dataset: ieee,   entity_key: entity_id, window: 86400s,  min_history_for_zscore: 3, leakage_group: standard}
+  - {name: velocity_7d,  dataset: ieee,   entity_key: entity_id, window: 604800s, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: amount_zscore, dataset: ieee,  entity_key: entity_id, window: all_prior, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: new_device,   dataset: ieee,   entity_key: entity_id, window: all_prior, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: velocity_1h,  dataset: paysim, entity_key: nameOrig,  window: 1 step,  min_history_for_zscore: 3, leakage_group: standard}
+  - {name: velocity_24h, dataset: paysim, entity_key: nameOrig,  window: 24 steps, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: velocity_7d,  dataset: paysim, entity_key: nameOrig,  window: 168 steps, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: new_counterparty, dataset: paysim, entity_key: "nameOrig+nameDest", window: all_prior, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: dest_in_degree_so_far, dataset: paysim, entity_key: nameDest, window: all_prior, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: dest_distinct_senders_so_far, dataset: paysim, entity_key: nameDest, window: all_prior, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: dest_age_steps, dataset: paysim, entity_key: nameDest, window: all_prior, min_history_for_zscore: 3, leakage_group: standard}
+  - {name: orig_balance_error, dataset: paysim, entity_key: nameOrig, window: row, min_history_for_zscore: 3, leakage_group: balance_sensitive}
+  - {name: dest_balance_error, dataset: paysim, entity_key: nameDest, window: row, min_history_for_zscore: 3, leakage_group: balance_sensitive}
+  - {name: amount_to_orig_balance_ratio, dataset: paysim, entity_key: nameOrig, window: row, min_history_for_zscore: 3, leakage_group: balance_sensitive}

@@ -39,3 +39,6 @@ build/
 .DS_Store
 # --- stray files from unquoted shell redirects ---
 =*
+
+*.zip
+paysim_log.txt

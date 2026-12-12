@@ -505,6 +505,19 @@
     "interim_paysim_rows_match_raw": true
   },
   "neo4j": {
-    "status": "not checked yet (run `make neo4j-check` on the local machine)"
+    "status": "ok",
+    "ping": 1,
+    "server": [
+      {
+        "name": "Neo4j Kernel",
+        "versions": [
+          "5.26.35"
+        ],
+        "edition": "community"
+      }
+    ],
+    "gds_version": "2.13.16",
+    "gds_procedure_count": 446,
+    "checked_at": "2026-12-12T10:30:20.254065+00:00"
   }
 }

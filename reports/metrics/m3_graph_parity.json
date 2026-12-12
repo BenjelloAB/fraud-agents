@@ -1,0 +1,157 @@
+{
+  "export": {
+    "dropped_supernodes": {
+      "Device": {
+        "cap": 100,
+        "n_dropped": 30,
+        "top_dropped": {
+          "Windows": 27952,
+          "iOS Device": 14729,
+          "MacOS": 9578,
+          "Trident/7.0": 5668,
+          "rv:11.0": 1492,
+          "rv:57.0": 772,
+          "SM-J700M Build/MMB29K": 353,
+          "SM-G610M Build/MMB29K": 285,
+          "rv:59.0": 253,
+          "SM-G955U Build/NRD90M": 246
+        }
+      },
+      "EmailDomain": {
+        "cap": 500,
+        "n_dropped": 19,
+        "top_dropped": {
+          "gmail.com": 101220,
+          "yahoo.com": 47034,
+          "anonymous.com": 21464,
+          "hotmail.com": 20181,
+          "aol.com": 13468,
+          "comcast.net": 4278,
+          "icloud.com": 3422,
+          "outlook.com": 2739,
+          "msn.com": 2304,
+          "att.net": 1930
+        }
+      },
+      "Address": {
+        "cap": 200,
+        "n_dropped": 57,
+        "top_dropped": {
+          "299_87": 15804,
+          "204_87": 14098,
+          "264_87": 13707,
+          "325_87": 13578,
+          "330_87": 9353,
+          "315_87": 8747,
+          "272_87": 7718,
+          "441_87": 7291,
+          "337_87": 6231,
+          "184_87": 5998
+        }
+      }
+    }
+  },
+  "expected": {
+    "ieee": {
+      "Device": 1756,
+      "rel_USED": 15273,
+      "EmailDomain": 40,
+      "rel_USES_EMAIL": 5746,
+      "Address": 380,
+      "rel_LOCATED_AT": 1903,
+      "Entity": 217850,
+      "Transaction": 590540,
+      "fraud_tx": 20663,
+      "rel_MADE": 590540
+    },
+    "paysim": {
+      "Account": 3277509,
+      "rel_TRANSFER": 532909,
+      "fraud_TRANSFER": 4097,
+      "rel_CASH_OUT": 2237500,
+      "fraud_CASH_OUT": 4116
+    }
+  },
+  "parity": {
+    "ieee": {
+      "Entity": {
+        "neo4j": 217850,
+        "expected": 217850,
+        "ok": true
+      },
+      "Device": {
+        "neo4j": 1756,
+        "expected": 1756,
+        "ok": true
+      },
+      "EmailDomain": {
+        "neo4j": 40,
+        "expected": 40,
+        "ok": true
+      },
+      "Address": {
+        "neo4j": 380,
+        "expected": 380,
+        "ok": true
+      },
+      "Transaction": {
+        "neo4j": 590540,
+        "expected": 590540,
+        "ok": true
+      },
+      "fraud_tx": {
+        "neo4j": 20663,
+        "expected": 20663,
+        "ok": true
+      },
+      "rel_USED": {
+        "neo4j": 15273,
+        "expected": 15273,
+        "ok": true
+      },
+      "rel_USES_EMAIL": {
+        "neo4j": 5746,
+        "expected": 5746,
+        "ok": true
+      },
+      "rel_LOCATED_AT": {
+        "neo4j": 1903,
+        "expected": 1903,
+        "ok": true
+      },
+      "rel_MADE": {
+        "neo4j": 590540,
+        "expected": 590540,
+        "ok": true
+      }
+    },
+    "paysim": {
+      "Account": {
+        "neo4j": 3277509,
+        "expected": 3277509,
+        "ok": true
+      },
+      "rel_TRANSFER": {
+        "neo4j": 532909,
+        "expected": 532909,
+        "ok": true
+      },
+      "rel_CASH_OUT": {
+        "neo4j": 2237500,
+        "expected": 2237500,
+        "ok": true
+      },
+      "fraud_TRANSFER": {
+        "neo4j": 4097,
+        "expected": 4097,
+        "ok": true
+      },
+      "fraud_CASH_OUT": {
+        "neo4j": 4116,
+        "expected": 4116,
+        "ok": true
+      }
+    }
+  },
+  "readonly_user_verified": true
+}

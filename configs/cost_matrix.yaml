@@ -1,0 +1,32 @@
+version: "v1"
+# TOUTES ces constantes sont des HYPOTHESES explicites (testées dans sensitivity.py)
+ieee:
+  chargeback_fee: 15.0
+  fn_amount_multiplier: 1.0
+  challenge_fixed_cost: 0.25
+  challenge_catch_rate: 0.75
+  challenge_abandon_rate: 0.08
+  challenge_abandon_loss_pct: 0.15
+  hold_review_cost: 3.50
+  hold_friction_cost: 4.00
+  hold_catch_rate: 0.95
+  block_review_cost: 2.50
+  block_friction_cost: 12.00
+  block_catch_rate: 1.00
+  guard_band_rel_margin: 0.15
+  guard_band_abs_margin: 2.00
+paysim:
+  chargeback_fee: 25.0
+  fn_amount_multiplier: 1.0
+  challenge_fixed_cost: 0.50
+  challenge_catch_rate: 0.75
+  challenge_abandon_rate: 0.08
+  challenge_abandon_loss_pct: 0.15
+  hold_review_cost: 5.0
+  hold_friction_cost: 8.0
+  hold_catch_rate: 0.95
+  block_review_cost: 5.0
+  block_friction_cost: 25.0
+  block_catch_rate: 1.00
+  guard_band_rel_margin: 0.15
+  guard_band_abs_margin: 5.0

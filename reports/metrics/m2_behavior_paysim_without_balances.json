@@ -1,0 +1,294 @@
+{
+  "tag": "paysim_no_bal",
+  "calibration": "isotonic",
+  "val_brier": 0.00037081435070474803,
+  "best_iteration": 137,
+  "val": {
+    "n": 973173,
+    "n_pos": 570,
+    "prevalence": 0.0005857129205187567,
+    "pr_auc": 0.44240033581209254,
+    "roc_auc": 0.9689129835723347,
+    "brier": 0.00037081435070474803,
+    "thresholds": {
+      "thr_p90": 0.42857142857142855,
+      "thr_fpr1": 0.017857142857142856,
+      "thr_cost": 0.00021450366533138135,
+      "achieved_val_precision": 0.9234234234234234,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 222,
+      "val_tp_at_p90": 205,
+      "achieved_val_fpr_at_fpr1": 0.007306167058913041,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 0.42857142857142855,
+      "tp": 205,
+      "fp": 17,
+      "fn": 365,
+      "tn": 972586,
+      "recall": 0.35964912280701755,
+      "precision": 0.9234234234234234,
+      "fpr_legit": 1.747886856199292e-05,
+      "alert_rate": 0.00022811976904414734,
+      "expected_cost": 325215899.35,
+      "expected_cost_per_txn": 334.18097229372376,
+      "cost_if_no_model": 769759147.32
+    },
+    "at_fpr1": {
+      "threshold": 0.017857142857142856,
+      "tp": 389,
+      "fp": 7106,
+      "fn": 181,
+      "tn": 965497,
+      "recall": 0.6824561403508772,
+      "precision": 0.05190126751167445,
+      "fpr_legit": 0.007306167058913041,
+      "alert_rate": 0.007701611121558038,
+      "expected_cost": 62791165.99,
+      "expected_cost_per_txn": 64.52210037680865,
+      "cost_if_no_model": 769759147.32
+    },
+    "at_cost": {
+      "threshold": 0.00021450366533138135,
+      "tp": 570,
+      "fp": 352840,
+      "fn": 0,
+      "tn": 619763,
+      "recall": 1.0,
+      "precision": 0.001612857587504598,
+      "fpr_legit": 0.36277905784785774,
+      "alert_rate": 0.3631522863869014,
+      "expected_cost": 1764200.0,
+      "expected_cost_per_txn": 1.8128328673319132,
+      "cost_if_no_model": 769759147.32
+    },
+    "recall_at_90_precision": 0.35964912280701755,
+    "recall_at_1pct_fpr": 0.6824561403508772,
+    "alert_rate": 0.3631522863869014,
+    "fpr_legit": 0.36277905784785774,
+    "expected_cost": 1764200.0
+  },
+  "test": {
+    "n": 955744,
+    "n_pos": 4010,
+    "prevalence": 0.004195684199953125,
+    "pr_auc": 0.40875992453819077,
+    "roc_auc": 0.9737296710930048,
+    "brier": 0.0033988014755670782,
+    "thresholds": {
+      "thr_p90": 0.42857142857142855,
+      "thr_fpr1": 0.017857142857142856,
+      "thr_cost": 0.00021450366533138135,
+      "achieved_val_precision": 0.9234234234234234,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 222,
+      "val_tp_at_p90": 205,
+      "achieved_val_fpr_at_fpr1": 0.007306167058913041,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 0.42857142857142855,
+      "tp": 1610,
+      "fp": 1396,
+      "fn": 2400,
+      "tn": 950338,
+      "recall": 0.4014962593516209,
+      "precision": 0.5355954757152362,
+      "fpr_legit": 0.0014667963947909816,
+      "alert_rate": 0.003145193692034687,
+      "expected_cost": 2523972668.0699997,
+      "expected_cost_per_txn": 2640.845946268038,
+      "cost_if_no_model": 6323867920.259999
+    },
+    "at_fpr1": {
+      "threshold": 0.017857142857142856,
+      "tp": 2961,
+      "fp": 9349,
+      "fn": 1049,
+      "tn": 942385,
+      "recall": 0.7384039900249376,
+      "precision": 0.240536149471974,
+      "fpr_legit": 0.009823122847350206,
+      "alert_rate": 0.012880018080155355,
+      "expected_cost": 336762135.09000003,
+      "expected_cost_per_txn": 352.3560023290756,
+      "cost_if_no_model": 6323867920.259999
+    },
+    "at_cost": {
+      "threshold": 0.00021450366533138135,
+      "tp": 4009,
+      "fp": 336360,
+      "fn": 1,
+      "tn": 615374,
+      "recall": 0.9997506234413965,
+      "precision": 0.011778393449462202,
+      "fpr_legit": 0.35341807689963795,
+      "alert_rate": 0.35612988415307867,
+      "expected_cost": 1691326.69,
+      "expected_cost_per_txn": 1.7696440574044932,
+      "cost_if_no_model": 6323867920.259999
+    },
+    "recall_at_90_precision": 0.4014962593516209,
+    "recall_at_1pct_fpr": 0.7384039900249376,
+    "alert_rate": 0.35612988415307867,
+    "fpr_legit": 0.35341807689963795,
+    "expected_cost": 1691326.69
+  },
+  "test_new_entities_only": {
+    "n": 953852,
+    "n_pos": 3998,
+    "prevalence": 0.004191425923518534,
+    "pr_auc": 0.40811941979357524,
+    "roc_auc": 0.9736875035373778,
+    "brier": 0.0033981274819856852,
+    "thresholds": {
+      "thr_p90": 0.42857142857142855,
+      "thr_fpr1": 0.017857142857142856,
+      "thr_cost": 0.00021450366533138135,
+      "achieved_val_precision": 0.9234234234234234,
+      "p90_met_on_val": true,
+      "val_alerts_at_p90": 222,
+      "val_tp_at_p90": 205,
+      "achieved_val_fpr_at_fpr1": 0.007306167058913041,
+      "cost_params": {
+        "fn_cost_base": 15.0,
+        "fp_cost": 5.0
+      }
+    },
+    "at_p90": {
+      "threshold": 0.42857142857142855,
+      "tp": 1602,
+      "fp": 1393,
+      "fn": 2396,
+      "tn": 948461,
+      "recall": 0.40070035017508754,
+      "precision": 0.5348914858096828,
+      "fpr_legit": 0.0014665411736961682,
+      "alert_rate": 0.0031399001102896465,
+      "expected_cost": 2521948373.1099997,
+      "expected_cost_per_txn": 2643.961928171246,
+      "cost_if_no_model": 6309735545.309999
+    },
+    "at_fpr1": {
+      "threshold": 0.017857142857142856,
+      "tp": 2950,
+      "fp": 9328,
+      "fn": 1048,
+      "tn": 940526,
+      "recall": 0.7378689344672336,
+      "precision": 0.24026714448607264,
+      "fpr_legit": 0.009820456617543327,
+      "alert_rate": 0.012872017881180729,
+      "expected_cost": 336557293.82000005,
+      "expected_cost_per_txn": 352.84016159739673,
+      "cost_if_no_model": 6309735545.309999
+    },
+    "at_cost": {
+      "threshold": 0.00021450366533138135,
+      "tp": 3997,
+      "fp": 335702,
+      "fn": 1,
+      "tn": 614152,
+      "recall": 0.9997498749374687,
+      "precision": 0.011766298988221926,
+      "fpr_legit": 0.3534248421336332,
+      "alert_rate": 0.35613386563114613,
+      "expected_cost": 1688036.69,
+      "expected_cost_per_txn": 1.7697050380981536,
+      "cost_if_no_model": 6309735545.309999
+    },
+    "recall_at_90_precision": 0.40070035017508754,
+    "recall_at_1pct_fpr": 0.7378689344672336,
+    "alert_rate": 0.35613386563114613,
+    "fpr_legit": 0.3534248421336332,
+    "expected_cost": 1688036.69
+  },
+  "lift_vs_m1": {
+    "delta_pr_auc": 0.12122491038883121,
+    "delta_recall_at_90_precision": 0.17256857855361593,
+    "delta_fpr_legit": -0.0707634696249162,
+    "delta_brier": -0.00055704822406607
+  },
+  "top_features_gain": [
+    [
+      "type",
+      27842950.518966675
+    ],
+    [
+      "dest_in_degree_so_far",
+      7308657.362045288
+    ],
+    [
+      "amount",
+      6765051.485610962
+    ],
+    [
+      "hour",
+      6625047.2757873535
+    ],
+    [
+      "step",
+      3684796.6698150635
+    ],
+    [
+      "dest_age_steps",
+      1413009.8757476807
+    ],
+    [
+      "time_since_last_tx",
+      11205.947875976562
+    ],
+    [
+      "velocity_7d",
+      1019.52099609375
+    ],
+    [
+      "amount_ratio_to_max",
+      445.5899963378906
+    ],
+    [
+      "velocity_1h",
+      0.0
+    ],
+    [
+      "velocity_24h",
+      0.0
+    ],
+    [
+      "amount_sum_24h",
+      0.0
+    ],
+    [
+      "prior_count",
+      0.0
+    ],
+    [
+      "has_history",
+      0.0
+    ],
+    [
+      "amount_zscore",
+      0.0
+    ],
+    [
+      "unusual_hour",
+      0.0
+    ],
+    [
+      "new_counterparty",
+      0.0
+    ],
+    [
+      "dest_distinct_senders_so_far",
+      0.0
+    ]
+  ],
+  "note": "PaySim est SYNTH\u00c3\u2030TIQUE ; with_bal = fuite via les soldes."
+}
