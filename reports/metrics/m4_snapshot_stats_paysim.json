@@ -1,0 +1,196 @@
+[
+  {
+    "snapshot_id": "paysim_S000",
+    "cutoff_time": 0,
+    "n_entities": 0,
+    "n_nodes": 0,
+    "n_known_fraud": 0,
+    "n_components": 0,
+    "modularity": null,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {},
+    "n_edges": 0,
+    "n_tx_in_window": 454372
+  },
+  {
+    "snapshot_id": "paysim_S001",
+    "cutoff_time": 72,
+    "n_entities": 539422,
+    "n_nodes": 539422,
+    "n_known_fraud": 0,
+    "n_components": 85050,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 533502,
+      "hub": 5918,
+      "mule_chain": 2
+    },
+    "n_edges": 454372,
+    "n_tx_in_window": 206460
+  },
+  {
+    "snapshot_id": "paysim_S002",
+    "cutoff_time": 144,
+    "n_entities": 783265,
+    "n_nodes": 783265,
+    "n_known_fraud": 1774,
+    "n_components": 122433,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 774003,
+      "hub": 9259,
+      "mule_chain": 3
+    },
+    "n_edges": 660832,
+    "n_tx_in_window": 564565
+  },
+  {
+    "snapshot_id": "paysim_S003",
+    "cutoff_time": 216,
+    "n_entities": 1449673,
+    "n_nodes": 1449673,
+    "n_known_fraud": 3253,
+    "n_components": 224276,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 1431971,
+      "hub": 17697,
+      "mule_chain": 5
+    },
+    "n_edges": 1225397,
+    "n_tx_in_window": 503350
+  },
+  {
+    "snapshot_id": "paysim_S004",
+    "cutoff_time": 288,
+    "n_entities": 2043816,
+    "n_nodes": 2043816,
+    "n_known_fraud": 4862,
+    "n_components": 315069,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 2018868,
+      "hub": 24943,
+      "mule_chain": 5
+    },
+    "n_edges": 1728747,
+    "n_tx_in_window": 535185
+  },
+  {
+    "snapshot_id": "paysim_S005",
+    "cutoff_time": 360,
+    "n_entities": 2675103,
+    "n_nodes": 2675103,
+    "n_known_fraud": 6540,
+    "n_components": 411171,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 2642159,
+      "hub": 32938,
+      "mule_chain": 6
+    },
+    "n_edges": 2263932,
+    "n_tx_in_window": 359954
+  },
+  {
+    "snapshot_id": "paysim_S006",
+    "cutoff_time": 432,
+    "n_entities": 3100426,
+    "n_nodes": 3100426,
+    "n_known_fraud": 8011,
+    "n_components": 476540,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 3062226,
+      "hub": 38190,
+      "mule_chain": 10
+    },
+    "n_edges": 2623886,
+    "n_tx_in_window": 22467
+  },
+  {
+    "snapshot_id": "paysim_S007",
+    "cutoff_time": 504,
+    "n_entities": 3127544,
+    "n_nodes": 3127544,
+    "n_known_fraud": 9687,
+    "n_components": 481191,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 3089065,
+      "hub": 38469,
+      "mule_chain": 10
+    },
+    "n_edges": 2646353,
+    "n_tx_in_window": 55939
+  },
+  {
+    "snapshot_id": "paysim_S008",
+    "cutoff_time": 576,
+    "n_entities": 3194435,
+    "n_nodes": 3194435,
+    "n_known_fraud": 11214,
+    "n_components": 492143,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 3155136,
+      "hub": 39289,
+      "mule_chain": 10
+    },
+    "n_edges": 2702292,
+    "n_tx_in_window": 33733
+  },
+  {
+    "snapshot_id": "paysim_S009",
+    "cutoff_time": 648,
+    "n_entities": 3235285,
+    "n_nodes": 3235285,
+    "n_known_fraud": 12714,
+    "n_components": 499260,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 3195524,
+      "hub": 39751,
+      "mule_chain": 10
+    },
+    "n_edges": 2736025,
+    "n_tx_in_window": 34102
+  },
+  {
+    "snapshot_id": "paysim_S010",
+    "cutoff_time": 720,
+    "n_entities": 3277041,
+    "n_nodes": 3277041,
+    "n_known_fraud": 14292,
+    "n_components": 506914,
+    "modularity": null,
+    "louvain_skipped": true,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 3236822,
+      "hub": 40209,
+      "mule_chain": 10
+    },
+    "n_edges": 2770127,
+    "n_tx_in_window": 282
+  }
+]

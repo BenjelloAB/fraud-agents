@@ -1,0 +1,510 @@
+[
+  {
+    "snapshot_id": "ieee_S000",
+    "cutoff_time": 0,
+    "n_entities": 0,
+    "n_nodes": 0,
+    "n_known_fraud": 0,
+    "n_components": 0,
+    "modularity": null,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {},
+    "n_attr_nodes": 0,
+    "n_links": 0,
+    "n_tx_in_window": 23810
+  },
+  {
+    "snapshot_id": "ieee_S001",
+    "cutoff_time": 604800,
+    "n_entities": 15867,
+    "n_nodes": 16389,
+    "n_known_fraud": 0,
+    "n_components": 11113,
+    "modularity": 0.8830816058321762,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 11577,
+      "hub": 4290
+    },
+    "n_attr_nodes": 522,
+    "n_links": 5827,
+    "n_tx_in_window": 27803
+  },
+  {
+    "snapshot_id": "ieee_S002",
+    "cutoff_time": 1209600,
+    "n_entities": 32056,
+    "n_nodes": 32925,
+    "n_known_fraud": 355,
+    "n_components": 25450,
+    "modularity": 0.8998575102664177,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 26280,
+      "hub": 5756,
+      "shared_device_ring": 20
+    },
+    "n_attr_nodes": 869,
+    "n_links": 8115,
+    "n_tx_in_window": 34470
+  },
+  {
+    "snapshot_id": "ieee_S003",
+    "cutoff_time": 1814400,
+    "n_entities": 48962,
+    "n_nodes": 50047,
+    "n_known_fraud": 710,
+    "n_components": 40369,
+    "modularity": 0.8836841490532558,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 41690,
+      "hub": 7249,
+      "shared_device_ring": 23
+    },
+    "n_attr_nodes": 1085,
+    "n_links": 10840,
+    "n_tx_in_window": 37251
+  },
+  {
+    "snapshot_id": "ieee_S004",
+    "cutoff_time": 2419200,
+    "n_entities": 65917,
+    "n_nodes": 67215,
+    "n_known_fraud": 1085,
+    "n_components": 57700,
+    "modularity": 0.8805815796865017,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 59406,
+      "hub": 6482,
+      "shared_device_ring": 29
+    },
+    "n_attr_nodes": 1298,
+    "n_links": 10915,
+    "n_tx_in_window": 24041
+  },
+  {
+    "snapshot_id": "ieee_S005",
+    "cutoff_time": 3024000,
+    "n_entities": 74935,
+    "n_nodes": 76318,
+    "n_known_fraud": 1380,
+    "n_components": 66777,
+    "modularity": 0.8509659347272107,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 68537,
+      "hub": 6354,
+      "shared_device_ring": 44
+    },
+    "n_attr_nodes": 1383,
+    "n_links": 11328,
+    "n_tx_in_window": 21868
+  },
+  {
+    "snapshot_id": "ieee_S006",
+    "cutoff_time": 3628800,
+    "n_entities": 83062,
+    "n_nodes": 84498,
+    "n_known_fraud": 1753,
+    "n_components": 74400,
+    "modularity": 0.8450368964178526,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 76206,
+      "hub": 6801,
+      "shared_device_ring": 55
+    },
+    "n_attr_nodes": 1436,
+    "n_links": 12087,
+    "n_tx_in_window": 20392
+  },
+  {
+    "snapshot_id": "ieee_S007",
+    "cutoff_time": 4233600,
+    "n_entities": 90729,
+    "n_nodes": 92203,
+    "n_known_fraud": 2103,
+    "n_components": 82049,
+    "modularity": 0.8398420638084719,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 83893,
+      "hub": 6759,
+      "shared_device_ring": 77
+    },
+    "n_attr_nodes": 1474,
+    "n_links": 12204,
+    "n_tx_in_window": 20025
+  },
+  {
+    "snapshot_id": "ieee_S008",
+    "cutoff_time": 4838400,
+    "n_entities": 97832,
+    "n_nodes": 99352,
+    "n_known_fraud": 2429,
+    "n_components": 88623,
+    "modularity": 0.8376092001336599,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 90538,
+      "hub": 7218,
+      "shared_device_ring": 76
+    },
+    "n_attr_nodes": 1520,
+    "n_links": 12905,
+    "n_tx_in_window": 20246
+  },
+  {
+    "snapshot_id": "ieee_S009",
+    "cutoff_time": 5443200,
+    "n_entities": 105027,
+    "n_nodes": 106599,
+    "n_known_fraud": 2748,
+    "n_components": 95533,
+    "modularity": 0.8308903952888979,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 97537,
+      "hub": 7411,
+      "shared_device_ring": 79
+    },
+    "n_attr_nodes": 1572,
+    "n_links": 13394,
+    "n_tx_in_window": 23596
+  },
+  {
+    "snapshot_id": "ieee_S010",
+    "cutoff_time": 6048000,
+    "n_entities": 112613,
+    "n_nodes": 114219,
+    "n_known_fraud": 3116,
+    "n_components": 102693,
+    "modularity": 0.8216922557039356,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 104774,
+      "hub": 7756,
+      "shared_device_ring": 83
+    },
+    "n_attr_nodes": 1606,
+    "n_links": 14143,
+    "n_tx_in_window": 20860
+  },
+  {
+    "snapshot_id": "ieee_S011",
+    "cutoff_time": 6652800,
+    "n_entities": 119644,
+    "n_nodes": 121294,
+    "n_known_fraud": 3461,
+    "n_components": 109640,
+    "modularity": 0.8348767948328147,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 111818,
+      "hub": 7746,
+      "shared_device_ring": 80
+    },
+    "n_attr_nodes": 1650,
+    "n_links": 14085,
+    "n_tx_in_window": 19831
+  },
+  {
+    "snapshot_id": "ieee_S012",
+    "cutoff_time": 7257600,
+    "n_entities": 126121,
+    "n_nodes": 127824,
+    "n_known_fraud": 3788,
+    "n_components": 115756,
+    "modularity": 0.828415997611388,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 117948,
+      "hub": 8078,
+      "shared_device_ring": 95
+    },
+    "n_attr_nodes": 1703,
+    "n_links": 14707,
+    "n_tx_in_window": 21734
+  },
+  {
+    "snapshot_id": "ieee_S013",
+    "cutoff_time": 7862400,
+    "n_entities": 133279,
+    "n_nodes": 135020,
+    "n_known_fraud": 4088,
+    "n_components": 122423,
+    "modularity": 0.8220613748525265,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 124701,
+      "hub": 8480,
+      "shared_device_ring": 98
+    },
+    "n_attr_nodes": 1741,
+    "n_links": 15449,
+    "n_tx_in_window": 27770
+  },
+  {
+    "snapshot_id": "ieee_S014",
+    "cutoff_time": 8467200,
+    "n_entities": 142389,
+    "n_nodes": 144166,
+    "n_known_fraud": 4421,
+    "n_components": 131153,
+    "modularity": 0.8164728461504219,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 133488,
+      "hub": 8820,
+      "shared_device_ring": 81
+    },
+    "n_attr_nodes": 1777,
+    "n_links": 16106,
+    "n_tx_in_window": 21901
+  },
+  {
+    "snapshot_id": "ieee_S015",
+    "cutoff_time": 9072000,
+    "n_entities": 149736,
+    "n_nodes": 151552,
+    "n_known_fraud": 4771,
+    "n_components": 137923,
+    "modularity": 0.8123078289845082,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 140317,
+      "hub": 9334,
+      "shared_device_ring": 85
+    },
+    "n_attr_nodes": 1816,
+    "n_links": 16902,
+    "n_tx_in_window": 20700
+  },
+  {
+    "snapshot_id": "ieee_S016",
+    "cutoff_time": 9676800,
+    "n_entities": 156309,
+    "n_nodes": 158158,
+    "n_known_fraud": 5058,
+    "n_components": 143897,
+    "modularity": 0.8099724699965215,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 146283,
+      "hub": 9939,
+      "shared_device_ring": 87
+    },
+    "n_attr_nodes": 1849,
+    "n_links": 17801,
+    "n_tx_in_window": 21003
+  },
+  {
+    "snapshot_id": "ieee_S017",
+    "cutoff_time": 10281600,
+    "n_entities": 162922,
+    "n_nodes": 164816,
+    "n_known_fraud": 5390,
+    "n_components": 150089,
+    "modularity": 0.8010020273739104,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 152538,
+      "hub": 10299,
+      "shared_device_ring": 85
+    },
+    "n_attr_nodes": 1894,
+    "n_links": 18580,
+    "n_tx_in_window": 23824
+  },
+  {
+    "snapshot_id": "ieee_S018",
+    "cutoff_time": 10886400,
+    "n_entities": 169733,
+    "n_nodes": 171667,
+    "n_known_fraud": 5733,
+    "n_components": 156363,
+    "modularity": 0.7923062518079849,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 158907,
+      "hub": 10732,
+      "shared_device_ring": 94
+    },
+    "n_attr_nodes": 1934,
+    "n_links": 19563,
+    "n_tx_in_window": 19622
+  },
+  {
+    "snapshot_id": "ieee_S019",
+    "cutoff_time": 11491200,
+    "n_entities": 175749,
+    "n_nodes": 177718,
+    "n_known_fraud": 6059,
+    "n_components": 161951,
+    "modularity": 0.7924335453837799,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 164499,
+      "hub": 11153,
+      "shared_device_ring": 97
+    },
+    "n_attr_nodes": 1969,
+    "n_links": 20128,
+    "n_tx_in_window": 18630
+  },
+  {
+    "snapshot_id": "ieee_S020",
+    "cutoff_time": 12096000,
+    "n_entities": 181495,
+    "n_nodes": 183508,
+    "n_known_fraud": 6313,
+    "n_components": 167276,
+    "modularity": 0.7902625346149467,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 169903,
+      "hub": 11485,
+      "shared_device_ring": 107
+    },
+    "n_attr_nodes": 2013,
+    "n_links": 20766,
+    "n_tx_in_window": 18460
+  },
+  {
+    "snapshot_id": "ieee_S021",
+    "cutoff_time": 12700800,
+    "n_entities": 187304,
+    "n_nodes": 189351,
+    "n_known_fraud": 6556,
+    "n_components": 172664,
+    "modularity": 0.7892441701790346,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 175338,
+      "hub": 11857,
+      "shared_device_ring": 109
+    },
+    "n_attr_nodes": 2047,
+    "n_links": 21362,
+    "n_tx_in_window": 20378
+  },
+  {
+    "snapshot_id": "ieee_S022",
+    "cutoff_time": 13305600,
+    "n_entities": 193230,
+    "n_nodes": 195300,
+    "n_known_fraud": 6800,
+    "n_components": 178170,
+    "modularity": 0.7890985427183099,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 180827,
+      "hub": 12288,
+      "shared_device_ring": 115
+    },
+    "n_attr_nodes": 2070,
+    "n_links": 21953,
+    "n_tx_in_window": 20740
+  },
+  {
+    "snapshot_id": "ieee_S023",
+    "cutoff_time": 13910400,
+    "n_entities": 199268,
+    "n_nodes": 201358,
+    "n_known_fraud": 7031,
+    "n_components": 184231,
+    "modularity": 0.7829177900240495,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 186910,
+      "hub": 12236,
+      "shared_device_ring": 122
+    },
+    "n_attr_nodes": 2090,
+    "n_links": 22132,
+    "n_tx_in_window": 20944
+  },
+  {
+    "snapshot_id": "ieee_S024",
+    "cutoff_time": 14515200,
+    "n_entities": 205761,
+    "n_nodes": 207888,
+    "n_known_fraud": 7267,
+    "n_components": 190387,
+    "modularity": 0.7817556672872393,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 193157,
+      "hub": 12482,
+      "shared_device_ring": 122
+    },
+    "n_attr_nodes": 2127,
+    "n_links": 22578,
+    "n_tx_in_window": 20206
+  },
+  {
+    "snapshot_id": "ieee_S025",
+    "cutoff_time": 15120000,
+    "n_entities": 211606,
+    "n_nodes": 213762,
+    "n_known_fraud": 7527,
+    "n_components": 195825,
+    "modularity": 0.7840182145474842,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 198643,
+      "hub": 12829,
+      "shared_device_ring": 134
+    },
+    "n_attr_nodes": 2156,
+    "n_links": 23124,
+    "n_tx_in_window": 17681
+  },
+  {
+    "snapshot_id": "ieee_S026",
+    "cutoff_time": 15724800,
+    "n_entities": 217035,
+    "n_nodes": 219207,
+    "n_known_fraud": 7795,
+    "n_components": 201234,
+    "modularity": 0.792496281023906,
+    "louvain_skipped": false,
+    "backend": "networkx",
+    "pattern_counts": {
+      "none": 204042,
+      "hub": 12835,
+      "shared_device_ring": 158
+    },
+    "n_attr_nodes": 2172,
+    "n_links": 22938,
+    "n_tx_in_window": 2754
+  }
+]
