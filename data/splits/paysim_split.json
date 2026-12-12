@@ -1,0 +1,41 @@
+{
+  "dataset": "paysim",
+  "time_col": "step",
+  "time_unit": "steps (1 step = 1 hour)",
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "val_start": 323,
+  "test_start": 378,
+  "row_counts": {
+    "train": 4433703,
+    "val": 973173,
+    "test": 955744
+  },
+  "fraud_counts": {
+    "train": 3633,
+    "val": 570,
+    "test": 4010
+  },
+  "fraud_rates": {
+    "train": 0.0008194053593576295,
+    "val": 0.0005857129205187567,
+    "test": 0.004195684199953125
+  },
+  "train_time_range": [
+    1,
+    322
+  ],
+  "val_time_range": [
+    323,
+    377
+  ],
+  "test_time_range": [
+    378,
+    743
+  ],
+  "label_delay": 72,
+  "train_rows_label_unknown_at_val_start": 1150142
+}
