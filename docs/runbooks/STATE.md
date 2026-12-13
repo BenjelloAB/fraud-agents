@@ -10,7 +10,7 @@
 ## Key numbers (from m0_data_verification.json, commit 0154f0c)
 - IEEE-CIS train: 590,540 rows, fraud 3.4990%, span 182.0 days, identity coverage 24.4%
 - PaySim: 6,362,620 rows, fraud 0.1291%, fraud only in ['CASH_OUT', 'TRANSFER']
-- Neo4j: not checked yet (run `make neo4j-check` on the local machine), GDS None
+- Neo4j: ok, GDS 2.13.16
 ## Decisions
 - D-16 own JSONL tracing. Others pending: docs/decisions/decision_register.md
 ## Next

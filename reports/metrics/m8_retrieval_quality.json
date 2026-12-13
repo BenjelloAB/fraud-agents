@@ -1,0 +1,143 @@
+{
+  "seed": 42,
+  "datasets": {
+    "ieee": {
+      "status": "ok",
+      "k": 3,
+      "label_delay": 604800,
+      "n_pool": 87900,
+      "pool_fraud_rate": 0.2,
+      "n_queries": 1600,
+      "behavior_features_file": true,
+      "behavior_dims_found": [
+        "has_history",
+        "log_velocity_1h",
+        "log_velocity_24h",
+        "log_velocity_7d",
+        "amount_zscore",
+        "amount_ratio_to_max",
+        "new_device",
+        "new_email",
+        "new_address",
+        "log_time_since_last_tx",
+        "unusual_hour",
+        "anomaly_score",
+        "behavior_prob"
+      ],
+      "graph_features_file": true,
+      "results": {
+        "feature_knn": {
+          "n_queries": 1600,
+          "precision_at_3": 0.8433333333333333,
+          "ci95": [
+            0.8291687445637234,
+            0.8574979221029432
+          ],
+          "precision_at_3_when_nonempty": 0.8433333333333333,
+          "coverage": 1.0,
+          "precision_at_3_fraud_queries": 0.6308333333333332,
+          "precision_at_3_legit_queries": 0.9141666666666667,
+          "random_baseline": 0.6498647177390745,
+          "n_fraud_queries": 400
+        },
+        "graph_neighborhood": {
+          "n_queries": 1600,
+          "precision_at_3": 0.19770833333333332,
+          "ci95": [
+            0.18108580552998982,
+            0.21433086113667682
+          ],
+          "precision_at_3_when_nonempty": 0.9822979291917168,
+          "coverage": 0.311875,
+          "precision_at_3_fraud_queries": 0.2633333333333333,
+          "precision_at_3_legit_queries": 0.17583333333333334,
+          "random_baseline": 0.6498647177390745,
+          "n_fraud_queries": 400
+        },
+        "hybrid": {
+          "n_queries": 1600,
+          "precision_at_3": 0.8541666666666667,
+          "ci95": [
+            0.8403045450764632,
+            0.8680287882568702
+          ],
+          "precision_at_3_when_nonempty": 0.8541666666666667,
+          "coverage": 1.0,
+          "precision_at_3_fraud_queries": 0.6583333333333334,
+          "precision_at_3_legit_queries": 0.9194444444444444,
+          "random_baseline": 0.6498647177390745,
+          "n_fraud_queries": 400
+        }
+      },
+      "protocol": "queries = val cases; pool = train+val cases (all fraud + legit sample, ratio 4:1) visible only if decision_time < t and event_time + label_delay <= t; precision@k = share of the k retrieved cases with the same TRUE label as the query (missing slots count as misses). Test period never used. Legit under-sampling raises pool prevalence: compare against random_baseline, not against 0.5."
+    },
+    "paysim": {
+      "status": "ok",
+      "k": 3,
+      "label_delay": 72,
+      "n_pool": 21015,
+      "pool_fraud_rate": 0.2,
+      "n_queries": 1600,
+      "behavior_features_file": true,
+      "behavior_dims_found": [
+        "has_history",
+        "log_velocity_1h",
+        "log_velocity_24h",
+        "log_velocity_7d",
+        "amount_zscore",
+        "amount_ratio_to_max",
+        "log_time_since_last_tx",
+        "unusual_hour",
+        "anomaly_score",
+        "behavior_prob"
+      ],
+      "graph_features_file": true,
+      "results": {
+        "feature_knn": {
+          "n_queries": 1600,
+          "precision_at_3": 0.75,
+          "ci95": [
+            0.7335699134171948,
+            0.7664300865828052
+          ],
+          "precision_at_3_when_nonempty": 0.75,
+          "coverage": 1.0,
+          "precision_at_3_fraud_queries": 0.46166666666666667,
+          "precision_at_3_legit_queries": 0.846111111111111,
+          "random_baseline": 0.6434921164871049,
+          "n_fraud_queries": 400
+        },
+        "graph_neighborhood": {
+          "n_queries": 1600,
+          "precision_at_3": 0.006875,
+          "ci95": [
+            0.004482123533406055,
+            0.009267876466593945
+          ],
+          "precision_at_3_when_nonempty": 0.7875,
+          "coverage": 0.025,
+          "precision_at_3_fraud_queries": 0.0,
+          "precision_at_3_legit_queries": 0.009166666666666667,
+          "random_baseline": 0.6434921164871049,
+          "n_fraud_queries": 400
+        },
+        "hybrid": {
+          "n_queries": 1600,
+          "precision_at_3": 0.7502083333333333,
+          "ci95": [
+            0.7338061987552273,
+            0.7666104679114392
+          ],
+          "precision_at_3_when_nonempty": 0.7502083333333333,
+          "coverage": 1.0,
+          "precision_at_3_fraud_queries": 0.46166666666666667,
+          "precision_at_3_legit_queries": 0.846388888888889,
+          "random_baseline": 0.6434921164871049,
+          "n_fraud_queries": 400
+        }
+      },
+      "protocol": "queries = val cases; pool = train+val cases (all fraud + legit sample, ratio 4:1) visible only if decision_time < t and event_time + label_delay <= t; precision@k = share of the k retrieved cases with the same TRUE label as the query (missing slots count as misses). Test period never used. Legit under-sampling raises pool prevalence: compare against random_baseline, not against 0.5."
+    }
+  },
+  "caveat": "PaySim is synthetic: do not read these numbers as real-world retrieval quality."
+}
