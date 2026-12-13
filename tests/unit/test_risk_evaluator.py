@@ -195,3 +195,12 @@ def test_format_risk_card_deterministic(world):
     assert c1["second_best_action"] == c1["action_ranking"][1]
     assert set(c1["expected_cost_by_action"]) == set(ACTIONS) and c1["graph_used"] is True
     assert len(c1["top_shap_features"]) == 5 and set(c1["shap_by_family"]) == set(fu.FAMILIES)
+
+
+def test_supervised_model_outputs_are_excluded_from_behavior_features():
+    # M2's replay table stores the behavior model's in-sample outputs next to the real features
+    for leaky in ("behavior_prob", "shap1_name", "shap1_val", "shap2_val", "shap3_name", "top_shap", "pred_score"):
+        assert fu.is_model_output_column(leaky), leaky
+    for ok in ("anomaly_score", "velocity_1h", "velocity_24h", "has_history", "amount_zscore", "new_device",
+               "time_since_last_tx", "predecessor_count"):
+        assert not fu.is_model_output_column(ok), ok

@@ -1,0 +1,82 @@
+# Single source of truth for the agent/tool registry (read by src/agents/registry.py).
+# The M7 plan validator and executor import ALLOWED_PLAN_STEPS / AGENT_REGISTRY from the registry module,
+# never a second hard-coded list. Tool names MUST equal the `ToolName` Literal in src/contracts/schemas.py
+# (checked at import time).
+version: "v1"
+
+agents:
+  behavior_analyst:
+    description: >-
+      Behavioral evidence for one transaction from the entity's own past only: velocities, amount z-score,
+      novelty flags, anomaly score, calibrated behavior probability, top drivers.
+    allowed_tools: [behavior_analyst]
+    input: [Case]
+    output: BehaviorEvidence
+    timeout_s: 5.0
+    token_budget: 300
+    prompt: behavior_v1
+  graph_detector:
+    description: >-
+      Network evidence for one entity from the time-consistent graph snapshot: component and community fraud
+      exposure, hops to known fraud, centrality, suspicious pattern.
+    allowed_tools: [graph_detector]
+    input: [Case]
+    output: GraphEvidence
+    timeout_s: 5.0
+    token_budget: 300
+    prompt: graph_v1
+  risk_evaluator:
+    description: >-
+      Calibrated fraud probability from the fusion model (full or behavior_only mode) and the deterministic
+      expected cost of APPROVE / CHALLENGE / HOLD / BLOCK with the cost-optimal action.
+    allowed_tools: [risk_evaluator]
+    input: [Case, BehaviorEvidence, "GraphEvidence|None"]
+    output: RiskAssessment
+    timeout_s: 5.0
+    token_budget: 300
+    prompt: risk_v1
+  retrieve_similar_cases:
+    description: >-
+      Time-filtered lookup of similar past cases (labels only if label_time <= as-of time). Implemented in M8.
+    allowed_tools: [retrieve_similar_cases]
+    input: [Case, int]
+    output: SimilarCasesCard
+    timeout_s: 5.0
+    token_budget: 400
+    prompt: null
+  arbiter_decide:
+    description: >-
+      Final decision step: proposes an action from the typed evidence cards; code enforces the cost guard band.
+      Has no tools of its own.
+    allowed_tools: []
+    input: [Case, "BehaviorEvidence|None", "GraphEvidence|None", "RiskAssessment|None", "SimilarCasesCard|None"]
+    output: Decision
+    timeout_s: 15.0
+    token_budget: 1200
+    prompt: null
+
+# tool name -> importable callable ("module:function"); null = not implemented in this module (resolved lazily,
+# so importing the registry never imports models, parquet readers or Neo4j drivers).
+tools:
+  behavior_analyst: {callable: "src.tools.behavior_analyst:behavior_analyst"}
+  graph_detector: {callable: "src.tools.graph_detector:graph_detector"}
+  risk_evaluator: {callable: "src.tools.risk_evaluator:risk_evaluator"}
+  retrieve_similar_cases: {callable: null, note: "M8 fills this in"}
+  arbiter_decide: {callable: null, note: "decision step owned by M7 (LLM + guard band), not a tool call"}
+
+guardrails:
+  circuit_breaker:
+    max_consecutive_failures: 3     # per tool
+    max_identical_failures: 2       # per (tool, argument hash)
+  # Caps below are consumed by M7 (values from the M7 spec) and by the optional specialist rationale.
+  max_plan_steps: 6
+  max_llm_calls: 5
+  max_tokens: 4000
+  max_backtracks: 1
+  max_prompt_chars: 4000            # ASSUMPTION: prompt-size cap; a specialist prompt above it is never sent to an LLM
+
+llm:
+  rationale_default: false          # specialists are deterministic; the LLM rationale is opt-in
+  rationale_max_sentences: 3
+  rationale_max_chars: 500
+  temperature: 0.0

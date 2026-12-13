@@ -18,10 +18,10 @@
       "behavior_only": 0.0211582585234438
     },
     "best_iteration": 551,
-    "n_features": 467,
+    "n_features": 461,
     "family_counts": {
       "transaction_base": 434,
-      "behavioral": 21,
+      "behavioral": 15,
       "graph": 12
     },
     "mask_frac": 0.3,
@@ -31,7 +31,13 @@
     "seed": 42,
     "graph_account_lifetime_excluded": true,
     "behavior_excluded_columns": [
-      "behavior_prob"
+      "behavior_prob",
+      "shap1_name",
+      "shap1_val",
+      "shap2_name",
+      "shap2_val",
+      "shap3_name",
+      "shap3_val"
     ],
     "behavior_table_missing": false,
     "graph_table_missing": false,

@@ -1,0 +1,199 @@
+{
+  "module": "M6",
+  "n_requested": 200,
+  "seed": 42,
+  "datasets": {
+    "ieee": {
+      "n_cases": 100,
+      "behavior_analyst": {
+        "n": 100,
+        "n_evidence": 100,
+        "n_tool_error": 0,
+        "tool_error_types": {},
+        "evidence_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "parity_rate": 1.0,
+        "parity_mismatch_case_ids": [],
+        "latency_ms": {
+          "direct_tool": {
+            "p50": 0.46096450023469515,
+            "p95": 0.6189935001202684,
+            "mean": 3.343987379985265
+          },
+          "specialist": {
+            "p50": 0.7604305001223111,
+            "p95": 0.8694544495028821,
+            "mean": 0.7931420700333547
+          }
+        }
+      },
+      "graph_detector": {
+        "n": 100,
+        "n_evidence": 100,
+        "n_tool_error": 0,
+        "tool_error_types": {},
+        "evidence_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "parity_rate": 1.0,
+        "parity_mismatch_case_ids": [],
+        "latency_ms": {
+          "direct_tool": {
+            "p50": 8.589877000304114,
+            "p95": 821.9017544999133,
+            "mean": 65.59501059999093
+          },
+          "specialist": {
+            "p50": 8.54431849984394,
+            "p95": 12.44751790036389,
+            "mean": 8.97566708003069
+          }
+        }
+      },
+      "risk_evaluator": {
+        "n": 100,
+        "n_evidence": 100,
+        "n_tool_error": 0,
+        "tool_error_types": {},
+        "evidence_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "parity_rate": 1.0,
+        "parity_mismatch_case_ids": [],
+        "latency_ms": {
+          "direct_tool": {
+            "p50": 129.55436850006663,
+            "p95": 204.5733727001334,
+            "mean": 232.4624121499437
+          },
+          "specialist": {
+            "p50": 134.09376899971903,
+            "p95": 199.77979624945874,
+            "mean": 146.63042560002395
+          }
+        },
+        "n_skipped_no_behavior_evidence": 0,
+        "mode_counts": {
+          "full": 100
+        },
+        "cost_optimal_action_counts": {
+          "APPROVE": 76,
+          "CHALLENGE": 17,
+          "HOLD": 3,
+          "BLOCK": 4
+        }
+      }
+    },
+    "paysim": {
+      "n_cases": 100,
+      "behavior_analyst": {
+        "n": 100,
+        "n_evidence": 100,
+        "n_tool_error": 0,
+        "tool_error_types": {},
+        "evidence_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "parity_rate": 1.0,
+        "parity_mismatch_case_ids": [],
+        "latency_ms": {
+          "direct_tool": {
+            "p50": 0.41109599987976253,
+            "p95": 0.5827111507642256,
+            "mean": 37.7398182199795
+          },
+          "specialist": {
+            "p50": 0.7451450001099147,
+            "p95": 1.026716349815615,
+            "mean": 0.8504173800065473
+          }
+        }
+      },
+      "graph_detector": {
+        "n": 100,
+        "n_evidence": 100,
+        "n_tool_error": 0,
+        "tool_error_types": {},
+        "evidence_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "parity_rate": 1.0,
+        "parity_mismatch_case_ids": [],
+        "latency_ms": {
+          "direct_tool": {
+            "p50": 21.628992999922048,
+            "p95": 662.1163300002322,
+            "mean": 512.1601719199953
+          },
+          "specialist": {
+            "p50": 21.6360425001767,
+            "p95": 35.73020624985474,
+            "mean": 27.089760260032563
+          }
+        }
+      },
+      "risk_evaluator": {
+        "n": 100,
+        "n_evidence": 100,
+        "n_tool_error": 0,
+        "tool_error_types": {},
+        "evidence_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "parity_rate": 1.0,
+        "parity_mismatch_case_ids": [],
+        "latency_ms": {
+          "direct_tool": {
+            "p50": 25.34864600011133,
+            "p95": 54.39730040084213,
+            "mean": 143.84305920999395
+          },
+          "specialist": {
+            "p50": 25.44292249967839,
+            "p95": 37.697876549600544,
+            "mean": 31.684337169972423
+          }
+        },
+        "n_skipped_no_behavior_evidence": 0,
+        "mode_counts": {
+          "full": 100
+        },
+        "cost_optimal_action_counts": {
+          "APPROVE": 63,
+          "HOLD": 32,
+          "BLOCK": 5
+        }
+      }
+    }
+  },
+  "overall": {
+    "behavior_analyst": {
+      "n": 200,
+      "evidence_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "parity_rate": 1.0,
+      "tool_error_types": {}
+    },
+    "graph_detector": {
+      "n": 200,
+      "evidence_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "parity_rate": 1.0,
+      "tool_error_types": {}
+    },
+    "risk_evaluator": {
+      "n": 200,
+      "evidence_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "parity_rate": 1.0,
+      "tool_error_types": {}
+    }
+  },
+  "acceptance": {
+    "schema_valid_100pct": true,
+    "parity_100pct": true,
+    "all_evidence_available": true
+  },
+  "llm_calls": 0,
+  "notes": [
+    "Specialists are deterministic tool wrappers: parity = model_dump equality with a direct tool call made on the same inputs; schema validity counts typed ToolErrors as valid typed outputs.",
+    "evidence_rate < 1 means the underlying tool returned ToolErrors (see tool_error_types) -- e.g. missing artifacts -- and is reported, not hidden.",
+    "PaySim risk calls use use_balances=False (fusion_paysim_no_bal).",
+    "No LLM used: include_llm_rationale=False (llm_calls=0)."
+  ]
+}
