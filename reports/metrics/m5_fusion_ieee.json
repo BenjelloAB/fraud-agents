@@ -1,0 +1,1489 @@
+{
+  "tag": "ieee",
+  "dataset": "ieee",
+  "use_balances": true,
+  "model_version": "fusion_v1",
+  "meta": {
+    "model_version": "fusion_v1",
+    "tag": "ieee",
+    "dataset": "ieee",
+    "use_balances": true,
+    "calibration": "sigmoid",
+    "heldout_half_brier": {
+      "isotonic": 0.02017755958728917,
+      "sigmoid": 0.020123559654738492
+    },
+    "val_brier_in_sample": {
+      "full": 0.01594078935979838,
+      "behavior_only": 0.0211582585234438
+    },
+    "best_iteration": 551,
+    "n_features": 467,
+    "family_counts": {
+      "transaction_base": 434,
+      "behavioral": 21,
+      "graph": 12
+    },
+    "mask_frac": 0.3,
+    "n_train_rows": 413378,
+    "n_train_masked": 124013,
+    "n_train_aug_rows": 413378,
+    "seed": 42,
+    "graph_account_lifetime_excluded": true,
+    "behavior_excluded_columns": [
+      "behavior_prob"
+    ],
+    "behavior_table_missing": false,
+    "graph_table_missing": false,
+    "behavior_coverage": 1.0,
+    "graph_coverage": 1.0,
+    "lgbm_params": {
+      "n_estimators": 1200,
+      "learning_rate": 0.04,
+      "num_leaves": 63,
+      "class_weight": "balanced",
+      "early_stopping_rounds": 50,
+      "eval": "average_precision on val full+masked"
+    },
+    "split": {
+      "val_start": 10438003,
+      "test_start": 13151880,
+      "row_counts": {
+        "train": 413378,
+        "val": 88581,
+        "test": 88581
+      }
+    }
+  },
+  "graph_available_share": {
+    "train": 1.0,
+    "val": 1.0,
+    "test": 1.0
+  },
+  "val": {
+    "full": {
+      "n": 88581,
+      "n_pos": 3042,
+      "prevalence": 0.03434145019812375,
+      "pr_auc": 0.7158794846493062,
+      "roc_auc": 0.9530091387314408,
+      "brier": 0.01594078935979838,
+      "thresholds": {
+        "thr_p90": 0.5999952113484159,
+        "thr_fpr1": 0.27641455884103383,
+        "thr_cost": 0.019740957839034,
+        "achieved_val_precision": 0.9001196172248804,
+        "p90_met_on_val": true,
+        "val_alerts_at_p90": 1672,
+        "val_tp_at_p90": 1505,
+        "achieved_val_fpr_at_fpr1": 0.009995440676182793,
+        "cost_params": {
+          "fn_cost_base": 15.0,
+          "fp_cost": 5.0
+        }
+      },
+      "at_p90": {
+        "threshold": 0.5999952113484159,
+        "tp": 1505,
+        "fp": 167,
+        "fn": 1537,
+        "tn": 85372,
+        "recall": 0.49474030243261014,
+        "precision": 0.9001196172248804,
+        "fpr_legit": 0.0019523258396754698,
+        "alert_rate": 0.01887537959607591,
+        "expected_cost": 288259.223,
+        "expected_cost_per_txn": 3.254187952269674,
+        "cost_if_no_model": 542537.588
+      },
+      "at_fpr1": {
+        "threshold": 0.27641455884103383,
+        "tp": 1959,
+        "fp": 855,
+        "fn": 1083,
+        "tn": 84684,
+        "recall": 0.6439842209072978,
+        "precision": 0.6961620469083155,
+        "fpr_legit": 0.009995440676182793,
+        "alert_rate": 0.031767534798658854,
+        "expected_cost": 211076.49599999998,
+        "expected_cost_per_txn": 2.382864225962678,
+        "cost_if_no_model": 542537.588
+      },
+      "at_cost": {
+        "threshold": 0.019740957839034,
+        "tp": 2753,
+        "fp": 13498,
+        "fn": 289,
+        "tn": 72041,
+        "recall": 0.9049967126890204,
+        "precision": 0.16940495969478803,
+        "fpr_legit": 0.15779936637089514,
+        "alert_rate": 0.18345920682764927,
+        "expected_cost": 109325.745,
+        "expected_cost_per_txn": 1.2341895553222473,
+        "cost_if_no_model": 542537.588
+      },
+      "recall_at_90_precision": 0.49474030243261014,
+      "recall_at_1pct_fpr": 0.6439842209072978,
+      "alert_rate": 0.18345920682764927,
+      "fpr_legit": 0.15779936637089514,
+      "expected_cost": 109325.745
+    },
+    "behavior_only": {
+      "n": 88581,
+      "n_pos": 3042,
+      "prevalence": 0.03434145019812375,
+      "pr_auc": 0.5594303178497231,
+      "roc_auc": 0.9108458542185129,
+      "brier": 0.0211582585234438,
+      "thresholds": {
+        "thr_p90": 0.6520016450936894,
+        "thr_fpr1": 0.26626537792896715,
+        "thr_cost": 0.02611552103004547,
+        "achieved_val_precision": 0.9003083247687564,
+        "p90_met_on_val": true,
+        "val_alerts_at_p90": 973,
+        "val_tp_at_p90": 876,
+        "achieved_val_fpr_at_fpr1": 0.009995440676182793,
+        "cost_params": {
+          "fn_cost_base": 15.0,
+          "fp_cost": 5.0
+        }
+      },
+      "at_p90": {
+        "threshold": 0.6520016450936894,
+        "tp": 876,
+        "fp": 97,
+        "fn": 2166,
+        "tn": 85442,
+        "recall": 0.2879684418145957,
+        "precision": 0.9003083247687564,
+        "fpr_legit": 0.0011339856673564105,
+        "alert_rate": 0.010984296858242738,
+        "expected_cost": 419226.57300000003,
+        "expected_cost_per_txn": 4.732691807498222,
+        "cost_if_no_model": 542537.588
+      },
+      "at_fpr1": {
+        "threshold": 0.26626537792896715,
+        "tp": 1415,
+        "fp": 855,
+        "fn": 1627,
+        "tn": 84684,
+        "recall": 0.4651545036160421,
+        "precision": 0.6233480176211453,
+        "fpr_legit": 0.009995440676182793,
+        "alert_rate": 0.025626262968356645,
+        "expected_cost": 299574.707,
+        "expected_cost_per_txn": 3.3819296124451066,
+        "cost_if_no_model": 542537.588
+      },
+      "at_cost": {
+        "threshold": 0.02611552103004547,
+        "tp": 2573,
+        "fp": 15159,
+        "fn": 469,
+        "tn": 70380,
+        "recall": 0.8458251150558843,
+        "precision": 0.1451048951048951,
+        "fpr_legit": 0.1772174096026374,
+        "alert_rate": 0.20017836782154186,
+        "expected_cost": 140066.835,
+        "expected_cost_per_txn": 1.581228875266705,
+        "cost_if_no_model": 542537.588
+      },
+      "recall_at_90_precision": 0.2879684418145957,
+      "recall_at_1pct_fpr": 0.4651545036160421,
+      "alert_rate": 0.20017836782154186,
+      "fpr_legit": 0.1772174096026374,
+      "expected_cost": 140066.835
+    }
+  },
+  "test": {
+    "full": {
+      "n": 88581,
+      "n_pos": 3083,
+      "prevalence": 0.03480430340592226,
+      "pr_auc": 0.6296825700758676,
+      "roc_auc": 0.9403587652041898,
+      "brier": 0.01908264812426821,
+      "thresholds": {
+        "thr_p90": 0.5999952113484159,
+        "thr_fpr1": 0.27641455884103383,
+        "thr_cost": 0.019740957839034,
+        "achieved_val_precision": 0.9001196172248804,
+        "p90_met_on_val": true,
+        "val_alerts_at_p90": 1672,
+        "val_tp_at_p90": 1505,
+        "achieved_val_fpr_at_fpr1": 0.009995440676182793,
+        "cost_params": {
+          "fn_cost_base": 15.0,
+          "fp_cost": 5.0
+        }
+      },
+      "at_p90": {
+        "threshold": 0.5999952113484159,
+        "tp": 1292,
+        "fp": 227,
+        "fn": 1791,
+        "tn": 85271,
+        "recall": 0.41907233214401557,
+        "precision": 0.8505595786701777,
+        "fpr_legit": 0.0026550328662658775,
+        "alert_rate": 0.017148146893803413,
+        "expected_cost": 340647.149,
+        "expected_cost_per_txn": 3.8456006254162856,
+        "cost_if_no_model": 515853.52099999995
+      },
+      "at_fpr1": {
+        "threshold": 0.27641455884103383,
+        "tp": 1754,
+        "fp": 980,
+        "fn": 1329,
+        "tn": 84518,
+        "recall": 0.5689263704184236,
+        "precision": 0.6415508412582297,
+        "fpr_legit": 0.011462256427050925,
+        "alert_rate": 0.030864406588320296,
+        "expected_cost": 261761.55000000002,
+        "expected_cost_per_txn": 2.9550530023368444,
+        "cost_if_no_model": 515853.52099999995
+      },
+      "at_cost": {
+        "threshold": 0.019740957839034,
+        "tp": 2709,
+        "fp": 13760,
+        "fn": 374,
+        "tn": 71738,
+        "recall": 0.8786895880635744,
+        "precision": 0.16449086161879894,
+        "fpr_legit": 0.16093943717981707,
+        "alert_rate": 0.18592023120082185,
+        "expected_cost": 121782.01800000001,
+        "expected_cost_per_txn": 1.3748096995969792,
+        "cost_if_no_model": 515853.52099999995
+      },
+      "recall_at_90_precision": 0.41907233214401557,
+      "recall_at_1pct_fpr": 0.5689263704184236,
+      "alert_rate": 0.18592023120082185,
+      "fpr_legit": 0.16093943717981707,
+      "expected_cost": 121782.01800000001
+    },
+    "behavior_only": {
+      "n": 88581,
+      "n_pos": 3083,
+      "prevalence": 0.03480430340592226,
+      "pr_auc": 0.4988012077579603,
+      "roc_auc": 0.8934413239902794,
+      "brier": 0.023192121631027508,
+      "thresholds": {
+        "thr_p90": 0.6520016450936894,
+        "thr_fpr1": 0.26626537792896715,
+        "thr_cost": 0.02611552103004547,
+        "achieved_val_precision": 0.9003083247687564,
+        "p90_met_on_val": true,
+        "val_alerts_at_p90": 973,
+        "val_tp_at_p90": 876,
+        "achieved_val_fpr_at_fpr1": 0.009995440676182793,
+        "cost_params": {
+          "fn_cost_base": 15.0,
+          "fp_cost": 5.0
+        }
+      },
+      "at_p90": {
+        "threshold": 0.6520016450936894,
+        "tp": 827,
+        "fp": 129,
+        "fn": 2256,
+        "tn": 85369,
+        "recall": 0.2682452156989945,
+        "precision": 0.8650627615062761,
+        "fpr_legit": 0.0015088072235607851,
+        "alert_rate": 0.010792382113545794,
+        "expected_cost": 426385.51600000006,
+        "expected_cost_per_txn": 4.8135098497420445,
+        "cost_if_no_model": 515853.52099999995
+      },
+      "at_fpr1": {
+        "threshold": 0.26626537792896715,
+        "tp": 1294,
+        "fp": 1040,
+        "fn": 1789,
+        "tn": 84458,
+        "recall": 0.41972105092442424,
+        "precision": 0.5544130248500428,
+        "fpr_legit": 0.012164027228707104,
+        "alert_rate": 0.026348765536627492,
+        "expected_cost": 323879.43799999997,
+        "expected_cost_per_txn": 3.656308215079983,
+        "cost_if_no_model": 515853.52099999995
+      },
+      "at_cost": {
+        "threshold": 0.02611552103004547,
+        "tp": 2534,
+        "fp": 15549,
+        "fn": 549,
+        "tn": 69949,
+        "recall": 0.8219266947778138,
+        "precision": 0.1401316153293148,
+        "fpr_legit": 0.18186390324919882,
+        "alert_rate": 0.2041408428444023,
+        "expected_cost": 146007.97699999998,
+        "expected_cost_per_txn": 1.6482990370395456,
+        "cost_if_no_model": 515853.52099999995
+      },
+      "recall_at_90_precision": 0.2682452156989945,
+      "recall_at_1pct_fpr": 0.41972105092442424,
+      "alert_rate": 0.2041408428444023,
+      "fpr_legit": 0.18186390324919882,
+      "expected_cost": 146007.97699999998
+    }
+  },
+  "test_bootstrap_ci95_pr_auc": {
+    "full": [
+      0.5904929536630105,
+      0.6664979825904381
+    ],
+    "behavior_only": [
+      0.4581932341168082,
+      0.5388884316550249
+    ]
+  },
+  "test_new_entities_only": {
+    "full": {
+      "n": 58442,
+      "n_pos": 2572,
+      "prevalence": 0.044009445261969135,
+      "pr_auc": 0.5814699865743206,
+      "roc_auc": 0.909538312529002,
+      "brier": 0.0261159202662258,
+      "thresholds": {
+        "thr_p90": 0.5999952113484159,
+        "thr_fpr1": 0.27641455884103383,
+        "thr_cost": 0.019740957839034,
+        "achieved_val_precision": 0.9001196172248804,
+        "p90_met_on_val": true,
+        "val_alerts_at_p90": 1672,
+        "val_tp_at_p90": 1505,
+        "achieved_val_fpr_at_fpr1": 0.009995440676182793,
+        "cost_params": {
+          "fn_cost_base": 15.0,
+          "fp_cost": 5.0
+        }
+      },
+      "at_p90": {
+        "threshold": 0.5999952113484159,
+        "tp": 931,
+        "fp": 169,
+        "fn": 1641,
+        "tn": 55701,
+        "recall": 0.3619751166407465,
+        "precision": 0.8463636363636363,
+        "fpr_legit": 0.0030248791838195814,
+        "alert_rate": 0.01882208001095103,
+        "expected_cost": 327277.373,
+        "expected_cost_per_txn": 5.600037182163513,
+        "cost_if_no_model": 443796.131
+      },
+      "at_fpr1": {
+        "threshold": 0.27641455884103383,
+        "tp": 1329,
+        "fp": 787,
+        "fn": 1243,
+        "tn": 55083,
+        "recall": 0.5167185069984448,
+        "precision": 0.6280718336483931,
+        "fpr_legit": 0.014086271702165741,
+        "alert_rate": 0.036206837548338526,
+        "expected_cost": 253035.973,
+        "expected_cost_per_txn": 4.32969393586804,
+        "cost_if_no_model": 443796.131
+      },
+      "at_cost": {
+        "threshold": 0.019740957839034,
+        "tp": 2234,
+        "fp": 13197,
+        "fn": 338,
+        "tn": 42673,
+        "recall": 0.8685847589424572,
+        "precision": 0.14477350787376062,
+        "fpr_legit": 0.23620905673885806,
+        "alert_rate": 0.2640395605899867,
+        "expected_cost": 116459.529,
+        "expected_cost_per_txn": 1.9927368844324287,
+        "cost_if_no_model": 443796.131
+      },
+      "recall_at_90_precision": 0.3619751166407465,
+      "recall_at_1pct_fpr": 0.5167185069984448,
+      "alert_rate": 0.2640395605899867,
+      "fpr_legit": 0.23620905673885806,
+      "expected_cost": 116459.529
+    },
+    "behavior_only": {
+      "n": 58442,
+      "n_pos": 2572,
+      "prevalence": 0.044009445261969135,
+      "pr_auc": 0.5275510391384052,
+      "roc_auc": 0.8861026875597956,
+      "brier": 0.028332834041957664,
+      "thresholds": {
+        "thr_p90": 0.6520016450936894,
+        "thr_fpr1": 0.26626537792896715,
+        "thr_cost": 0.02611552103004547,
+        "achieved_val_precision": 0.9003083247687564,
+        "p90_met_on_val": true,
+        "val_alerts_at_p90": 973,
+        "val_tp_at_p90": 876,
+        "achieved_val_fpr_at_fpr1": 0.009995440676182793,
+        "cost_params": {
+          "fn_cost_base": 15.0,
+          "fp_cost": 5.0
+        }
+      },
+      "at_p90": {
+        "threshold": 0.6520016450936894,
+        "tp": 754,
+        "fp": 127,
+        "fn": 1818,
+        "tn": 55743,
+        "recall": 0.2931570762052877,
+        "precision": 0.8558456299659478,
+        "fpr_legit": 0.002273134061213531,
+        "alert_rate": 0.01507477499058896,
+        "expected_cost": 357875.10199999996,
+        "expected_cost_per_txn": 6.123594367064781,
+        "cost_if_no_model": 443796.131
+      },
+      "at_fpr1": {
+        "threshold": 0.26626537792896715,
+        "tp": 1210,
+        "fp": 995,
+        "fn": 1362,
+        "tn": 54875,
+        "recall": 0.4704510108864697,
+        "precision": 0.5487528344671202,
+        "fpr_legit": 0.017809199928405225,
+        "alert_rate": 0.03772971493104274,
+        "expected_cost": 261444.641,
+        "expected_cost_per_txn": 4.4735745012148795,
+        "cost_if_no_model": 443796.131
+      },
+      "at_cost": {
+        "threshold": 0.02611552103004547,
+        "tp": 2185,
+        "fp": 14012,
+        "fn": 387,
+        "tn": 41858,
+        "recall": 0.8495334370139969,
+        "precision": 0.13490152497376057,
+        "fpr_legit": 0.2507964918560945,
+        "alert_rate": 0.2771465726703398,
+        "expected_cost": 122690.727,
+        "expected_cost_per_txn": 2.099358800177954,
+        "cost_if_no_model": 443796.131
+      },
+      "recall_at_90_precision": 0.2931570762052877,
+      "recall_at_1pct_fpr": 0.4704510108864697,
+      "alert_rate": 0.2771465726703398,
+      "fpr_legit": 0.2507964918560945,
+      "expected_cost": 122690.727
+    }
+  },
+  "lift_vs_a1_reference": {
+    "full": {
+      "vs": "a1.d_plus_behavioral_plus_graph",
+      "delta_pr_auc": -0.007637518718190628,
+      "delta_recall_at_90_precision": -0.008757703535517358,
+      "delta_brier": 0.0002390856843080512
+    },
+    "behavior_only": {
+      "vs": "a1.b_plus_behavioral",
+      "delta_pr_auc": -0.008450226978210795,
+      "delta_recall_at_90_precision": -0.020759000973078146,
+      "delta_brier": 0.0002349893607987881
+    }
+  },
+  "shap": {
+    "sample_rows": 5000,
+    "units": "raw log-odds (uncalibrated LightGBM margin), exact TreeSHAP",
+    "full": {
+      "mean_signed_by_family": {
+        "transaction_base": -0.11323981335959907,
+        "behavioral": 0.014591770187372935,
+        "graph": -0.3941271198161303
+      },
+      "mean_abs_by_family": {
+        "transaction_base": 1.3729033654167375,
+        "behavioral": 0.15768522422406428,
+        "graph": 0.6571686004318237
+      },
+      "top10_features_mean_abs": [
+        [
+          "g_pagerank",
+          0.4123034580741778
+        ],
+        [
+          "TransactionAmt",
+          0.21829832085593034
+        ],
+        [
+          "C13",
+          0.1853488209664851
+        ],
+        [
+          "P_emaildomain",
+          0.17900588319819358
+        ],
+        [
+          "C14",
+          0.16476224782065493
+        ],
+        [
+          "g_entity_is_new",
+          0.16158388926099734
+        ],
+        [
+          "C5",
+          0.156906811399881
+        ],
+        [
+          "D3",
+          0.15582355333946404
+        ],
+        [
+          "card6",
+          0.149575756181732
+        ],
+        [
+          "D1",
+          0.14823917854292476
+        ]
+      ]
+    },
+    "behavior_only": {
+      "mean_signed_by_family": {
+        "transaction_base": 0.006483100608886446,
+        "behavioral": 0.02490029054357216,
+        "graph": 0.3126602509756357
+      },
+      "mean_abs_by_family": {
+        "transaction_base": 1.3075264542809935,
+        "behavioral": 0.13331060704157174,
+        "graph": 0.3126602509756357
+      },
+      "top10_features_mean_abs": [
+        [
+          "TransactionAmt",
+          0.2359370740631988
+        ],
+        [
+          "g_pagerank",
+          0.23156536469089642
+        ],
+        [
+          "P_emaildomain",
+          0.18864673164735193
+        ],
+        [
+          "C13",
+          0.18380768103322911
+        ],
+        [
+          "C14",
+          0.16704752419050736
+        ],
+        [
+          "card6",
+          0.15422291718217881
+        ],
+        [
+          "V70",
+          0.1539067717898836
+        ],
+        [
+          "C5",
+          0.14887192378954264
+        ],
+        [
+          "card2",
+          0.14182743215463825
+        ],
+        [
+          "C1",
+          0.13286066060658244
+        ]
+      ]
+    }
+  },
+  "notes": [
+    "Thresholds and calibrators fitted on val only; test evaluated once per mode.",
+    "A1 deltas are reference only (A1 used g_account_lifetime and no masking)."
+  ],
+  "policy_test": {
+    "full": {
+      "n": 88581,
+      "n_fraud": 3083,
+      "total_realized_cost": 118184.57551600001,
+      "realized_cost_per_txn": 1.334197802192344,
+      "total_expected_cost": 109218.6049096035,
+      "always_action_total_cost": {
+        "APPROVE": 515853.521,
+        "CHALLENGE": 298098.21823,
+        "HOLD": 677818.1760500001,
+        "BLOCK": 1247428.5
+      },
+      "best_fixed_action": "CHALLENGE",
+      "saving_vs_always_approve": 397668.945484,
+      "saving_vs_always_approve_pct": 0.7708950880341088,
+      "oracle_total_cost": 7707.5,
+      "action_distribution": {
+        "APPROVE": 0.7969993565211502,
+        "CHALLENGE": 0.1378286540002935,
+        "HOLD": 0.04174710152289995,
+        "BLOCK": 0.023424887955656407
+      },
+      "fraud_not_approved_rate": 0.8867985728186831,
+      "fraud_held_or_blocked_rate": 0.5939020434641583,
+      "legit_friction_rate": 0.1783433530608903,
+      "legit_blocked_rate": 0.007859832978549206
+    },
+    "behavior_only": {
+      "n": 88581,
+      "n_fraud": 3083,
+      "total_realized_cost": 148109.824684,
+      "realized_cost_per_txn": 1.6720270112552353,
+      "total_expected_cost": 149954.57363728964,
+      "always_action_total_cost": {
+        "APPROVE": 515853.521,
+        "CHALLENGE": 298098.21823,
+        "HOLD": 677818.1760500001,
+        "BLOCK": 1247428.5
+      },
+      "best_fixed_action": "CHALLENGE",
+      "saving_vs_always_approve": 367743.696316,
+      "saving_vs_always_approve_pct": 0.7128839512486336,
+      "oracle_total_cost": 7707.5,
+      "action_distribution": {
+        "APPROVE": 0.722152606089342,
+        "CHALLENGE": 0.2049875255415947,
+        "HOLD": 0.05331843171786275,
+        "BLOCK": 0.019541436651200596
+      },
+      "fraud_not_approved_rate": 0.8585793058709049,
+      "fraud_held_or_blocked_rate": 0.4696723970158936,
+      "legit_friction_rate": 0.2569065943062996,
+      "legit_blocked_rate": 0.008257503099487707
+    }
+  },
+  "sensitivity_test": {
+    "full": {
+      "realized_cost_per_txn": {
+        "min": 0.9556850177803367,
+        "median": 1.334197802192344,
+        "max": 1.6753448006908933
+      },
+      "beats_always_approve_in_all_cells": true,
+      "cells_beating_always_approve": 27,
+      "n_cells": 27,
+      "reference_cell": {
+        "block_friction_x": 1.0,
+        "chargeback_x": 1.0,
+        "challenge_catch_rate": 0.75,
+        "total_expected_cost": 109218.6049096035,
+        "total_realized_cost": 118184.57551600001,
+        "action_distribution": {
+          "APPROVE": 0.7969993565211502,
+          "CHALLENGE": 0.1378286540002935,
+          "HOLD": 0.04174710152289995,
+          "BLOCK": 0.023424887955656407
+        },
+        "always_approve_realized_cost": 515853.521
+      }
+    },
+    "behavior_only": {
+      "realized_cost_per_txn": {
+        "min": 1.1993637716891885,
+        "median": 1.6720270112552353,
+        "max": 2.098469982614782
+      },
+      "beats_always_approve_in_all_cells": true,
+      "cells_beating_always_approve": 27,
+      "n_cells": 27,
+      "reference_cell": {
+        "block_friction_x": 1.0,
+        "chargeback_x": 1.0,
+        "challenge_catch_rate": 0.75,
+        "total_expected_cost": 149954.57363728964,
+        "total_realized_cost": 148109.824684,
+        "action_distribution": {
+          "APPROVE": 0.722152606089342,
+          "CHALLENGE": 0.2049875255415947,
+          "HOLD": 0.05331843171786275,
+          "BLOCK": 0.019541436651200596
+        },
+        "always_approve_realized_cost": 515853.521
+      }
+    }
+  },
+  "sensitivity_grid_full": [
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 110096.70896763622,
+      "total_realized_cost": 119223.69761,
+      "action_distribution": {
+        "APPROVE": 0.8415122881882119,
+        "CHALLENGE": 0.07076009528002619,
+        "HOLD": 0.02203632833226087,
+        "BLOCK": 0.06569128819950103
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 97845.32124576763,
+      "total_realized_cost": 106053.241966,
+      "action_distribution": {
+        "APPROVE": 0.806674117474402,
+        "CHALLENGE": 0.12764588342872624,
+        "HOLD": 0.009595737234847202,
+        "BLOCK": 0.05608426186202459
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 77023.74451414323,
+      "total_realized_cost": 84655.53456,
+      "action_distribution": {
+        "APPROVE": 0.7824815705399578,
+        "CHALLENGE": 0.18560413632720335,
+        "HOLD": 0.005249432722592881,
+        "BLOCK": 0.02666486041024599
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 114065.03068469834,
+      "total_realized_cost": 124714.985328,
+      "action_distribution": {
+        "APPROVE": 0.8337453855793003,
+        "CHALLENGE": 0.07595308248947291,
+        "HOLD": 0.02243144692428399,
+        "BLOCK": 0.0678700850069428
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 100986.02987303404,
+      "total_realized_cost": 110015.08817999999,
+      "action_distribution": {
+        "APPROVE": 0.7969993565211502,
+        "CHALLENGE": 0.13559341167970557,
+        "HOLD": 0.00969733915851029,
+        "BLOCK": 0.057709892640633996
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 79078.19370643282,
+      "total_realized_cost": 87801.706972,
+      "action_distribution": {
+        "APPROVE": 0.771587586502749,
+        "CHALLENGE": 0.19556112484618599,
+        "HOLD": 0.005260721825222113,
+        "BLOCK": 0.027590566825843012
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 121407.04640171729,
+      "total_realized_cost": 134864.570774,
+      "action_distribution": {
+        "APPROVE": 0.8195436944717265,
+        "CHALLENGE": 0.0856842889558709,
+        "HOLD": 0.023492622571431795,
+        "BLOCK": 0.07127939400097086
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 106793.02568933625,
+      "total_realized_cost": 118336.228464,
+      "action_distribution": {
+        "APPROVE": 0.7797721859089422,
+        "CHALLENGE": 0.1498176809925379,
+        "HOLD": 0.009877964800578003,
+        "BLOCK": 0.060532168297941995
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 82802.28992805385,
+      "total_realized_cost": 92950.522716,
+      "action_distribution": {
+        "APPROVE": 0.7512333344622436,
+        "CHALLENGE": 0.21356724353981102,
+        "HOLD": 0.005272010927851345,
+        "BLOCK": 0.02992741107009404
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 118382.75639510175,
+      "total_realized_cost": 127581.606514,
+      "action_distribution": {
+        "APPROVE": 0.8415122881882119,
+        "CHALLENGE": 0.07105361194838622,
+        "HOLD": 0.06457366703920706,
+        "BLOCK": 0.022860432824194806
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 105773.60442329546,
+      "total_realized_cost": 113862.36393,
+      "action_distribution": {
+        "APPROVE": 0.806674117474402,
+        "CHALLENGE": 0.13009561869926958,
+        "HOLD": 0.04066334767049367,
+        "BLOCK": 0.02256691615583477
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 81299.3422328085,
+      "total_realized_cost": 89555.29082000001,
+      "action_distribution": {
+        "APPROVE": 0.7824815705399578,
+        "CHALLENGE": 0.19174540815750557,
+        "HOLD": 0.014145245594427699,
+        "BLOCK": 0.011627775708108962
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 122650.41688619208,
+      "total_realized_cost": 133389.81338,
+      "action_distribution": {
+        "APPROVE": 0.8337453855793003,
+        "CHALLENGE": 0.07619015364468679,
+        "HOLD": 0.06656054910195189,
+        "BLOCK": 0.023503911674061028
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 109218.6049096035,
+      "total_realized_cost": 118184.57551600001,
+      "action_distribution": {
+        "APPROVE": 0.7969993565211502,
+        "CHALLENGE": 0.1378286540002935,
+        "HOLD": 0.04174710152289995,
+        "BLOCK": 0.023424887955656407
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 83442.50600934129,
+      "total_realized_cost": 92853.12459600001,
+      "action_distribution": {
+        "APPROVE": 0.771587586502749,
+        "CHALLENGE": 0.20210880437114054,
+        "HOLD": 0.014156534697056931,
+        "BLOCK": 0.012147074429053634
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 130557.54640647669,
+      "total_realized_cost": 144096.43579000002,
+      "action_distribution": {
+        "APPROVE": 0.8195436944717265,
+        "CHALLENGE": 0.08583104729005091,
+        "HOLD": 0.0700601709170138,
+        "BLOCK": 0.024565087321208837
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 115586.81160603178,
+      "total_realized_cost": 126977.161354,
+      "action_distribution": {
+        "APPROVE": 0.7797721859089422,
+        "CHALLENGE": 0.15178198485002428,
+        "HOLD": 0.043880741919824794,
+        "BLOCK": 0.024565087321208837
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 87356.88857850507,
+      "total_realized_cost": 98170.71536,
+      "action_distribution": {
+        "APPROVE": 0.7512333344622436,
+        "CHALLENGE": 0.22037457242523792,
+        "HOLD": 0.014224269312832324,
+        "BLOCK": 0.014167823799686162
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 122343.51514619787,
+      "total_realized_cost": 131673.891822,
+      "action_distribution": {
+        "APPROVE": 0.8415122881882119,
+        "CHALLENGE": 0.07106490105101546,
+        "HOLD": 0.07412424786353733,
+        "BLOCK": 0.013298562897235298
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 109717.27442710585,
+      "total_realized_cost": 117905.51328400002,
+      "action_distribution": {
+        "APPROVE": 0.806674117474402,
+        "CHALLENGE": 0.13026495523870807,
+        "HOLD": 0.049863966313317756,
+        "BLOCK": 0.013196960973572211
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 83878.96899884843,
+      "total_realized_cost": 92387.01357400003,
+      "action_distribution": {
+        "APPROVE": 0.7824815705399578,
+        "CHALLENGE": 0.19460155112270125,
+        "HOLD": 0.016256307786094083,
+        "BLOCK": 0.006660570551246882
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 126767.06407656797,
+      "total_realized_cost": 137667.08293,
+      "action_distribution": {
+        "APPROVE": 0.8337453855793003,
+        "CHALLENGE": 0.07619015364468679,
+        "HOLD": 0.07634820108149604,
+        "BLOCK": 0.013716259694516883
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 113332.3125072707,
+      "total_realized_cost": 122470.27697400001,
+      "action_distribution": {
+        "APPROVE": 0.7969993565211502,
+        "CHALLENGE": 0.13787381041081045,
+        "HOLD": 0.05141057337352254,
+        "BLOCK": 0.013716259694516883
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 86089.33423244132,
+      "total_realized_cost": 95746.28394400001,
+      "action_distribution": {
+        "APPROVE": 0.771587586502749,
+        "CHALLENGE": 0.20503268195211163,
+        "HOLD": 0.01627888599135255,
+        "BLOCK": 0.007100845553786929
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 134990.10660444168,
+      "total_realized_cost": 148403.71779000002,
+      "action_distribution": {
+        "APPROVE": 0.8195436944717265,
+        "CHALLENGE": 0.08583104729005091,
+        "HOLD": 0.08008489405177183,
+        "BLOCK": 0.014540364186450818
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 120019.37180399676,
+      "total_realized_cost": 131284.44335400002,
+      "action_distribution": {
+        "APPROVE": 0.7797721859089422,
+        "CHALLENGE": 0.15178198485002428,
+        "HOLD": 0.05390546505458281,
+        "BLOCK": 0.014540364186450818
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 90162.39798121265,
+      "total_realized_cost": 101039.33656600001,
+      "action_distribution": {
+        "APPROVE": 0.7512333344622436,
+        "CHALLENGE": 0.22394192885607522,
+        "HOLD": 0.016335331504498708,
+        "BLOCK": 0.008489405177182465
+      },
+      "always_approve_realized_cost": 562098.521
+    }
+  ],
+  "sensitivity_grid_behavior_only": [
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 153368.996213221,
+      "total_realized_cost": 151826.855728,
+      "action_distribution": {
+        "APPROVE": 0.7963897449791716,
+        "CHALLENGE": 0.10147774353416647,
+        "HOLD": 0.030457998893667942,
+        "BLOCK": 0.07167451259299398
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 136109.29721288374,
+      "total_realized_cost": 133979.84409600002,
+      "action_distribution": {
+        "APPROVE": 0.7389733690068977,
+        "CHALLENGE": 0.1877716440320159,
+        "HOLD": 0.013400164820898387,
+        "BLOCK": 0.05985482214018808
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 108385.72337821843,
+      "total_realized_cost": 106240.84226,
+      "action_distribution": {
+        "APPROVE": 0.6964698976078392,
+        "CHALLENGE": 0.26850001693365394,
+        "HOLD": 0.006389632088145313,
+        "BLOCK": 0.02864045337036159
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 159450.25069892048,
+      "total_realized_cost": 158707.22123,
+      "action_distribution": {
+        "APPROVE": 0.7841749359343426,
+        "CHALLENGE": 0.11031711089285513,
+        "HOLD": 0.031282103385601875,
+        "BLOCK": 0.07422584978720041
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 140867.88721205317,
+      "total_realized_cost": 140010.03665199998,
+      "action_distribution": {
+        "APPROVE": 0.722152606089342,
+        "CHALLENGE": 0.20265068129734368,
+        "HOLD": 0.013580790462966098,
+        "BLOCK": 0.06161592215034827
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 111409.76524256806,
+      "total_realized_cost": 109583.486042,
+      "action_distribution": {
+        "APPROVE": 0.6771655321118524,
+        "CHALLENGE": 0.28701414524559443,
+        "HOLD": 0.006434788498662241,
+        "BLOCK": 0.0293855341438909
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 170827.12470013282,
+      "total_realized_cost": 172931.508164,
+      "action_distribution": {
+        "APPROVE": 0.7617999345232047,
+        "CHALLENGE": 0.12652826226843228,
+        "HOLD": 0.03229812262223276,
+        "BLOCK": 0.0793736805861302
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 149689.68785367472,
+      "total_realized_cost": 150178.529002,
+      "action_distribution": {
+        "APPROVE": 0.6917736309140786,
+        "CHALLENGE": 0.22928167439970196,
+        "HOLD": 0.013524344949819939,
+        "BLOCK": 0.06542034973639946
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 0.5,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 116874.8694779783,
+      "total_realized_cost": 115700.883026,
+      "action_distribution": {
+        "APPROVE": 0.6412774748535239,
+        "CHALLENGE": 0.3208701640306612,
+        "HOLD": 0.006321897472369921,
+        "BLOCK": 0.03153046364344498
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 162543.09010475213,
+      "total_realized_cost": 160109.519902,
+      "action_distribution": {
+        "APPROVE": 0.7963897449791716,
+        "CHALLENGE": 0.10182770571567266,
+        "HOLD": 0.08272654406701212,
+        "BLOCK": 0.01905600523814362
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 144880.65208771534,
+      "total_realized_cost": 142075.104726,
+      "action_distribution": {
+        "APPROVE": 0.7389733690068977,
+        "CHALLENGE": 0.19036813763673927,
+        "HOLD": 0.05189600478657951,
+        "BLOCK": 0.01876248856978359
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 113439.16396811005,
+      "total_realized_cost": 111035.48366600001,
+      "action_distribution": {
+        "APPROVE": 0.6964698976078392,
+        "CHALLENGE": 0.27508156376649623,
+        "HOLD": 0.01808514241202967,
+        "BLOCK": 0.010363396213634978
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 168941.13702765194,
+      "total_realized_cost": 167252.763728,
+      "action_distribution": {
+        "APPROVE": 0.7841749359343426,
+        "CHALLENGE": 0.11053160384281054,
+        "HOLD": 0.08563913254535396,
+        "BLOCK": 0.019654327677492915
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 149954.57363728964,
+      "total_realized_cost": 148109.824684,
+      "action_distribution": {
+        "APPROVE": 0.722152606089342,
+        "CHALLENGE": 0.2049875255415947,
+        "HOLD": 0.05331843171786275,
+        "BLOCK": 0.019541436651200596
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 116540.66885617588,
+      "total_realized_cost": 114462.893202,
+      "action_distribution": {
+        "APPROVE": 0.6771655321118524,
+        "CHALLENGE": 0.2938779196441675,
+        "HOLD": 0.018152877027805058,
+        "BLOCK": 0.010803671216175027
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 180941.32843133388,
+      "total_realized_cost": 182103.06358000002,
+      "action_distribution": {
+        "APPROVE": 0.7617999345232047,
+        "CHALLENGE": 0.1266750206026123,
+        "HOLD": 0.09099016719160993,
+        "BLOCK": 0.020534877682573012
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 159389.97717528924,
+      "total_realized_cost": 158936.277298,
+      "action_distribution": {
+        "APPROVE": 0.6917736309140786,
+        "CHALLENGE": 0.23194590262020073,
+        "HOLD": 0.05574558878314763,
+        "BLOCK": 0.020534877682573012
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 1.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 122172.54339812975,
+      "total_realized_cost": 120752.96469200001,
+      "action_distribution": {
+        "APPROVE": 0.6412774748535239,
+        "CHALLENGE": 0.3281403461238866,
+        "HOLD": 0.01814158792517583,
+        "BLOCK": 0.012440591097413667
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 166330.79191391886,
+      "total_realized_cost": 163532.46386800002,
+      "action_distribution": {
+        "APPROVE": 0.7963897449791716,
+        "CHALLENGE": 0.10185028392093112,
+        "HOLD": 0.09118208193630688,
+        "BLOCK": 0.010577889163590386
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 148651.6343036971,
+      "total_realized_cost": 145478.10998,
+      "action_distribution": {
+        "APPROVE": 0.7389733690068977,
+        "CHALLENGE": 0.19052618507354852,
+        "HOLD": 0.06000158047436809,
+        "BLOCK": 0.010498865445185763
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 0.5,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 116282.36497563325,
+      "total_realized_cost": 113822.85252200003,
+      "action_distribution": {
+        "APPROVE": 0.6964698976078392,
+        "CHALLENGE": 0.27721520416342105,
+        "HOLD": 0.020783237940416116,
+        "BLOCK": 0.005531660288323681
+      },
+      "always_approve_realized_cost": 492731.021
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 172845.04964734206,
+      "total_realized_cost": 170965.994978,
+      "action_distribution": {
+        "APPROVE": 0.7841749359343426,
+        "CHALLENGE": 0.11053160384281054,
+        "HOLD": 0.0944333434935257,
+        "BLOCK": 0.010860116729321186
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 153854.85628040286,
+      "total_realized_cost": 151852.861684,
+      "action_distribution": {
+        "APPROVE": 0.722152606089342,
+        "CHALLENGE": 0.20503268195211163,
+        "HOLD": 0.06195459522922523,
+        "BLOCK": 0.010860116729321186
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 1.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 119433.71680574559,
+      "total_realized_cost": 117299.29104000001,
+      "action_distribution": {
+        "APPROVE": 0.6771655321118524,
+        "CHALLENGE": 0.2961357401700139,
+        "HOLD": 0.02085097255619151,
+        "BLOCK": 0.005847755161942177
+      },
+      "always_approve_realized_cost": 515853.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.5,
+      "total_expected_cost": 185086.7839037375,
+      "total_realized_cost": 185884.56953,
+      "action_distribution": {
+        "APPROVE": 0.7617999345232047,
+        "CHALLENGE": 0.1266750206026123,
+        "HOLD": 0.10025852045020942,
+        "BLOCK": 0.011266524423973539
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.75,
+      "total_expected_cost": 163535.43264769283,
+      "total_realized_cost": 162717.78324800002,
+      "action_distribution": {
+        "APPROVE": 0.6917736309140786,
+        "CHALLENGE": 0.23194590262020073,
+        "HOLD": 0.0650139420417471,
+        "BLOCK": 0.011266524423973539
+      },
+      "always_approve_realized_cost": 562098.521
+    },
+    {
+      "block_friction_x": 2.0,
+      "chargeback_x": 2.0,
+      "challenge_catch_rate": 0.95,
+      "total_expected_cost": 125185.44853515056,
+      "total_realized_cost": 123622.47080000002,
+      "action_distribution": {
+        "APPROVE": 0.6412774748535239,
+        "CHALLENGE": 0.3309174653706777,
+        "HOLD": 0.020873550761449974,
+        "BLOCK": 0.006931509014348449
+      },
+      "always_approve_realized_cost": 562098.521
+    }
+  ]
+}
