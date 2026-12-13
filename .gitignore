@@ -44,4 +44,4 @@ build/
 paysim_log.txt
 
 data/
-models/
+/models/
