@@ -80,3 +80,11 @@ llm:
   rationale_max_sentences: 3
   rationale_max_chars: 500
   temperature: 0.0
+
+EXPECTED_TOOL_HASHES:
+  fraud-graph-server:
+    component_summary: f699b6c5f7f773a1355ecc3883c1efb81f4a9a44078dc3c52f6dc1c229b68515
+    graph_neighborhood: db119e89bd4e65675c405a601a4dce1b9d96368bdf2061f17279b863780711ab
+    known_fraud_neighbors: 6715d017f01cd8bea07fbb4658b41ff8f8cd87be836fa2e3035ff6d8783d4017
+  txn-store-server:
+    get_entity_history: 52b58a7489ccf7555e676430806c8f52868c4d02b1b371886ef4b34be0673c85
