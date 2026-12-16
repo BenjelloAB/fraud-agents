@@ -31,6 +31,13 @@ def _read_json(path: Path, default: Any) -> Any:
             return default
     return default
 
+    
+def _rel(p) -> str:
+    """Chemin relatif à la racine du repo (portable Windows -> Colab)."""
+    try:
+        return Path(p).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(p)
 
 def metric(m: dict, key: str) -> float:
     """Cherche `key` au premier niveau, puis dans les sous-dictionnaires."""
@@ -81,7 +88,7 @@ class ModelRegistry:
         d = data.setdefault(dataset, {"active": None, "history": [], "versions": {}})
         if d["active"] is not None and d["active"] != version:
             d["history"].append(d["active"])
-        d["versions"][version] = {"model_path": str(model_path), "metrics": metrics or {}}
+        d["versions"][version] = {"model_path": _rel(model_path), "metrics": metrics or {}}
         d["active"] = version
         _write_json(self.path, data)
 
@@ -91,7 +98,7 @@ class ModelRegistry:
         ok, reason = promote_if_better(champion_metrics, challenger_metrics, max_cost_tolerance, min_pr_auc_delta)
         data = self._load()
         d = data.setdefault(dataset, {"active": None, "history": [], "versions": {}})
-        d["versions"][version] = {"model_path": str(model_path), "metrics": challenger_metrics, "promoted": ok}
+        d["versions"][version] = {"model_path": _rel(model_path), "metrics": challenger_metrics, "promoted": ok}
         if ok:
             if d["active"] is not None:
                 d["history"].append(d["active"])

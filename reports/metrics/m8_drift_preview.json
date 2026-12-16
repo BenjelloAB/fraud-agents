@@ -1,0 +1,228 @@
+{
+  "paysim": {
+    "status": "ok",
+    "dataset": "paysim",
+    "synthetic": true,
+    "onset": 378,
+    "calibrated_champion": false,
+    "systems": {
+      "frozen": {
+        "threshold_from_T0": 1.0,
+        "blocks": {
+          "T1": {
+            "pr_auc": 0.1295863420339041,
+            "expected_cost": 2974605.0,
+            "alert_rate": 0.7839208817352776,
+            "n": 763313,
+            "recall": 0.0,
+            "fpr_legit": 0.0,
+            "recall_at_90_precision": 0.06684027777777778
+          },
+          "T2": {
+            "pr_auc": 0.2535987317653946,
+            "expected_cost": 717830.0,
+            "alert_rate": 0.7524810304281667,
+            "n": 195181,
+            "recall": 0.0,
+            "fpr_legit": 0.0,
+            "recall_at_90_precision": 0.06961259079903148
+          }
+        },
+        "time_to_detect": null
+      },
+      "memory_only": {
+        "threshold_from_T0": 1.0,
+        "blocks": {
+          "T1": {
+            "pr_auc": 0.12959120171961094,
+            "expected_cost": 2974610.0,
+            "alert_rate": 0.783922191813843,
+            "n": 763313,
+            "recall": 0.0,
+            "fpr_legit": 0.0,
+            "recall_at_90_precision": 0.06712962962962964
+          },
+          "T2": {
+            "pr_auc": 0.253591412679738,
+            "expected_cost": 717905.0,
+            "alert_rate": 0.752557882170908,
+            "n": 195181,
+            "recall": 0.0,
+            "fpr_legit": 0.0,
+            "recall_at_90_precision": 0.07082324455205811
+          }
+        },
+        "time_to_detect": null
+      },
+      "memory_plus_retrain": {
+        "threshold_from_T0": 1.0,
+        "blocks": {
+          "T1": {
+            "pr_auc": 0.12959120171961094,
+            "expected_cost": 2974610.0,
+            "alert_rate": 0.783922191813843,
+            "n": 763313,
+            "recall": 0.0,
+            "fpr_legit": 0.0,
+            "recall_at_90_precision": 0.06712962962962964
+          },
+          "T2": {
+            "pr_auc": 0.253591412679738,
+            "expected_cost": 717905.0,
+            "alert_rate": 0.752557882170908,
+            "n": 195181,
+            "recall": 0.0,
+            "fpr_legit": 0.0,
+            "recall_at_90_precision": 0.07082324455205811
+          }
+        },
+        "time_to_detect": null
+      }
+    },
+    "retrain_cycles": [
+      {
+        "t_week": 378.0,
+        "status": "skipped"
+      },
+      {
+        "t_week": 546.0,
+        "status": "skipped"
+      },
+      {
+        "t_week": 714.0,
+        "status": "rejected",
+        "reason": "rejected: delta_pr_auc=-0.1378 < -0.005"
+      },
+      {
+        "t_week": 882.0,
+        "status": "rejected",
+        "reason": "rejected: delta_pr_auc=-0.1508 < -0.005"
+      }
+    ]
+  },
+  "ieee": {
+    "status": "ok",
+    "dataset": "ieee",
+    "synthetic": true,
+    "onset": 14901898,
+    "calibrated_champion": false,
+    "systems": {
+      "frozen": {
+        "threshold_from_T0": 0.9599070069987317,
+        "blocks": {
+          "T0": {
+            "pr_auc": 0.4703139526668764,
+            "expected_cost": 156072.098,
+            "alert_rate": 0.5063749252938442,
+            "n": 60236,
+            "recall": 0.2190082644628099,
+            "fpr_legit": 0.0008061749571183533,
+            "recall_at_90_precision": 0.2190082644628099
+          },
+          "T1": {
+            "pr_auc": 0.4130323399817257,
+            "expected_cost": 72589.121,
+            "alert_rate": 0.5195000654364612,
+            "n": 15282,
+            "recall": 0.1787280701754386,
+            "fpr_legit": 0.0007654836464857342,
+            "recall_at_90_precision": 0.24013157894736842
+          },
+          "T2": {
+            "pr_auc": 0.48377110084374747,
+            "expected_cost": 35228.715,
+            "alert_rate": 0.5264536406495547,
+            "n": 13363,
+            "recall": 0.19439252336448598,
+            "fpr_legit": 0.0014811350171499843,
+            "recall_at_90_precision": 0.0691588785046729
+          }
+        },
+        "time_to_detect": null
+      },
+      "memory_only": {
+        "threshold_from_T0": 0.9599070069987317,
+        "blocks": {
+          "T0": {
+            "pr_auc": 0.3108311347695555,
+            "expected_cost": 181456.948,
+            "alert_rate": 0.6107643269805432,
+            "n": 60236,
+            "recall": 0.2190082644628099,
+            "fpr_legit": 0.0008061749571183533,
+            "recall_at_90_precision": 0.2190082644628099
+          },
+          "T1": {
+            "pr_auc": 0.27145719506905613,
+            "expected_cost": 85432.741,
+            "alert_rate": 0.7257557911268159,
+            "n": 15282,
+            "recall": 0.1787280701754386,
+            "fpr_legit": 0.0007654836464857342,
+            "recall_at_90_precision": 0.24013157894736842
+          },
+          "T2": {
+            "pr_auc": 0.26868560885337106,
+            "expected_cost": 48815.45,
+            "alert_rate": 0.7591858115692584,
+            "n": 13363,
+            "recall": 0.19439252336448598,
+            "fpr_legit": 0.0014811350171499843,
+            "recall_at_90_precision": 0.0691588785046729
+          }
+        },
+        "time_to_detect": null
+      },
+      "memory_plus_retrain": {
+        "threshold_from_T0": 0.9599070069987317,
+        "blocks": {
+          "T0": {
+            "pr_auc": 0.3108311347695555,
+            "expected_cost": 181456.948,
+            "alert_rate": 0.6107643269805432,
+            "n": 60236,
+            "recall": 0.2190082644628099,
+            "fpr_legit": 0.0008061749571183533,
+            "recall_at_90_precision": 0.2190082644628099
+          },
+          "T1": {
+            "pr_auc": 0.2618817918155287,
+            "expected_cost": 82263.833,
+            "alert_rate": 0.7304017798717445,
+            "n": 15282,
+            "recall": 0.20833333333333334,
+            "fpr_legit": 0.0020876826722338203,
+            "recall_at_90_precision": 0.02631578947368421
+          },
+          "T2": {
+            "pr_auc": 0.2701714317602348,
+            "expected_cost": 48830.45,
+            "alert_rate": 0.7626281523609968,
+            "n": 13363,
+            "recall": 0.205607476635514,
+            "fpr_legit": 0.0020268163392578734,
+            "recall_at_90_precision": 0.024299065420560748
+          }
+        },
+        "time_to_detect": null
+      }
+    },
+    "retrain_cycles": [
+      {
+        "t_week": 14901898.0,
+        "status": "promoted",
+        "reason": "promoted: delta_pr_auc=0.0792, cost 63812.38 -> 37850.24"
+      },
+      {
+        "t_week": 15506698.0,
+        "status": "promoted",
+        "reason": "promoted: delta_pr_auc=0.1505, cost 67786.75 -> 36597.65"
+      },
+      {
+        "t_week": 16111498.0,
+        "status": "promoted",
+        "reason": "promoted: delta_pr_auc=0.1983, cost 95604.83 -> 61979.02"
+      }
+    ]
+  }
+}

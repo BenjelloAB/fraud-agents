@@ -53,6 +53,13 @@ def _lo(r):
         return list(r.values())[0]
     return r[0]
 
+def _onset(manifest, spec, split):
+    """Instant de début de dérive lu dans manifest['files'][<fichier>], jamais un compteur."""
+    f = (manifest.get("files") or {}).get(spec["file"], {})
+    for k in ("burst_start_dt", "injection_step_min"):
+        if k in f:
+            return int(f[k])
+    return int(_lo(split["test_time_range"]))
 
 def _champion_probs(df: pd.DataFrame, dataset: str) -> tuple[np.ndarray, bool]:
     import joblib
@@ -140,7 +147,7 @@ def evaluate_drift_systems(dataset: str, registry: ModelRegistry | None = None) 
     tc, ac = spec["time"], spec["amount"]
     manifest = json.loads((DRIFT / "manifest.json").read_text()) if (DRIFT / "manifest.json").exists() else {}
     split = json.loads((ROOT / "data" / "splits" / spec["split"]).read_text())
-    onset = _find_int(manifest.get(dataset, manifest)) or _find_int(manifest) or int(_lo(split["test_time_range"]))
+    onset = _onset(manifest, spec, split)
     t, y, a = df[tc].to_numpy(), df[LABEL].to_numpy().astype(int), df[ac].to_numpy(float)
     flag = next((c for c in ("is_injected", "injected", "is_drift") if c in df.columns), None)
     newmask = df[flag].to_numpy().astype(bool) if flag else ((y == 1) & (t >= onset))
@@ -149,7 +156,10 @@ def evaluate_drift_systems(dataset: str, registry: ModelRegistry | None = None) 
     p1 = _memory(df, p0, spec, delay)                         # système 2 : memory_only
     p2, retrain_log = p1.copy(), []                           # système 3 : memory_plus_retrain
 
-    drop = {LABEL, tc, "tx_id", "TransactionID", "label_time"}
+    drop = {LABEL, tc, "tx_id", "TransactionID", "label_time", "is_injected", "injected",
+            "is_drift", "chain_id", "isFlaggedFraud"}
+    if dataset == "paysim":
+        drop |= {"oldbalanceOrg", "newbalanceOrig", "oldbalanceDest", "newbalanceDest"}
     feats = [c for c in df.columns if c not in drop and pd.api.types.is_numeric_dtype(df[c])][:200]
     reg = registry or ModelRegistry()
     df["label_time"] = t + delay
@@ -169,7 +179,16 @@ def evaluate_drift_systems(dataset: str, registry: ModelRegistry | None = None) 
         ri = recent.index.to_numpy()
         champ_m = evaluate_scores(y[ri], p2[ri], a[ri])
         chal_m = evaluate_scores(y[ri], ch.predict(df.loc[ri]), a[ri])
-        ok, reason = promote_if_better(champ_m, chal_m)
+        version = f"challenger_{dataset}_{int(T)}"
+        cdir = ROOT / "models" / "challengers" / version
+        cdir.mkdir(parents=True, exist_ok=True)
+        try:
+            import joblib
+            joblib.dump(ch, cdir / "challenger.joblib")
+        except Exception as e:  # noqa: BLE001
+            print("challenger non sauvegarde:", type(e).__name__)
+        ok, reason = reg.consider(dataset, version, cdir, champ_m, chal_m, t_week=float(T))
+
         retrain_log.append({"t_week": float(T), "status": "promoted" if ok else "rejected", "reason": reason})
         if ok:
             nxt = np.where((t >= T) & (t < T + period))[0]

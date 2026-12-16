@@ -1,0 +1,107 @@
+[
+  {
+    "event": "cycle",
+    "dataset": "paysim",
+    "t_week": 714.0,
+    "challenger": "challenger_paysim_714",
+    "promoted": false,
+    "reason": "rejected: delta_pr_auc=-0.1378 < -0.005",
+    "champion_metrics": {
+      "pr_auc": 0.19207337703851976,
+      "expected_cost": 912270.0,
+      "alert_rate": 0.7492994484418279,
+      "n": 247662
+    },
+    "challenger_metrics": {
+      "pr_auc": 0.05424591894777696,
+      "expected_cost": 1218846.639851158,
+      "alert_rate": 0.940774119566183,
+      "n": 247662
+    },
+    "active_after": null
+  },
+  {
+    "event": "cycle",
+    "dataset": "paysim",
+    "t_week": 882.0,
+    "challenger": "challenger_paysim_882",
+    "promoted": false,
+    "reason": "rejected: delta_pr_auc=-0.1508 < -0.005",
+    "champion_metrics": {
+      "pr_auc": 0.2894968131186086,
+      "expected_cost": 313305.0,
+      "alert_rate": 0.7663100332857822,
+      "n": 84120
+    },
+    "challenger_metrics": {
+      "pr_auc": 0.13871174665744837,
+      "expected_cost": 407814.69553230004,
+      "alert_rate": 0.9719686162624822,
+      "n": 84120
+    },
+    "active_after": null
+  },
+  {
+    "event": "cycle",
+    "dataset": "ieee",
+    "t_week": 14901898.0,
+    "challenger": "challenger_ieee_14901898",
+    "promoted": true,
+    "reason": "promoted: delta_pr_auc=0.0792, cost 63812.38 -> 37850.24",
+    "champion_metrics": {
+      "pr_auc": 0.30865184611840113,
+      "expected_cost": 63812.379,
+      "alert_rate": 0.6211712579464458,
+      "n": 20764
+    },
+    "challenger_metrics": {
+      "pr_auc": 0.3878074898720098,
+      "expected_cost": 37850.240000000005,
+      "alert_rate": 0.13740127143132344,
+      "n": 20764
+    },
+    "active_after": "challenger_ieee_14901898"
+  },
+  {
+    "event": "cycle",
+    "dataset": "ieee",
+    "t_week": 15506698.0,
+    "challenger": "challenger_ieee_15506698",
+    "promoted": true,
+    "reason": "promoted: delta_pr_auc=0.1505, cost 67786.75 -> 36597.65",
+    "champion_metrics": {
+      "pr_auc": 0.26160121306824446,
+      "expected_cost": 67786.749,
+      "alert_rate": 0.6875397174561275,
+      "n": 20457
+    },
+    "challenger_metrics": {
+      "pr_auc": 0.41210417542148653,
+      "expected_cost": 36597.645000000004,
+      "alert_rate": 0.12450505939287286,
+      "n": 20457
+    },
+    "active_after": "challenger_ieee_15506698"
+  },
+  {
+    "event": "cycle",
+    "dataset": "ieee",
+    "t_week": 16111498.0,
+    "challenger": "challenger_ieee_16111498",
+    "promoted": true,
+    "reason": "promoted: delta_pr_auc=0.1983, cost 95604.83 -> 61979.02",
+    "champion_metrics": {
+      "pr_auc": 0.2651492696585931,
+      "expected_cost": 95604.833,
+      "alert_rate": 0.7374576629974597,
+      "n": 18896
+    },
+    "challenger_metrics": {
+      "pr_auc": 0.4634397289037315,
+      "expected_cost": 61979.019,
+      "alert_rate": 0.16797205757832345,
+      "n": 18896
+    },
+    "active_after": "challenger_ieee_16111498"
+  }
+]
