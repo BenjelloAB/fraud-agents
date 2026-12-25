@@ -1,0 +1,557 @@
+{
+  "git_commit": "0c63d19",
+  "model_version": "fusion_v1",
+  "prompt_version": "v1",
+  "cost_matrix_version": "v1",
+  "seed": 42,
+  "llm_mode": "fake",
+  "ieee": {
+    "reference": "full",
+    "systems": {
+      "full": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 88581.0,
+        "weighted_expected_cost_per_case": 1.7843671837400046,
+        "weighted_expected_cost_total": 158061.02950287334,
+        "weighted_alert_rate": 0.4590271427657549,
+        "weighted_fpr_legit": 0.44000081873260194,
+        "weighted_recall": 0.9866666666666666,
+        "weighted_tokens_per_1k_cases": 774130.7579127202,
+        "weighted_llm_calls_per_case": 1.3103268947818005,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 210.19246625110137,
+        "latency_ms_p95": 269.32443549595905,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.14524653518625139,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "pr_auc_of_p_fraud": 0.5721406471440876
+      },
+      "minus_behavior_evidence": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 88581.0,
+        "weighted_expected_cost_per_case": 1.92000599953233,
+        "weighted_expected_cost_total": 170076.05144457333,
+        "weighted_alert_rate": 0.5411846784299116,
+        "weighted_fpr_legit": 0.5250007017708016,
+        "weighted_recall": 0.9899999999999999,
+        "weighted_tokens_per_1k_cases": 1050000.0,
+        "weighted_llm_calls_per_case": 2.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 240.47353997565153,
+        "latency_ms_p95": 279.7426505429182,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.14972447063516253,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 0.8676107743195494,
+        "delta_cost_vs_ref": {
+          "delta": 0.1356388157923254,
+          "ci95": [
+            0.1356388157923254,
+            0.1356388157923254
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": 0.08215753566415668,
+          "ci95": [
+            0.08215753566415668,
+            0.08215753566415668
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.5809886130405729,
+        "delta_pr_auc": 0.008847965896485288
+      },
+      "minus_graph_evidence": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 88581.0,
+        "weighted_expected_cost_per_case": 2.1913108724384838,
+        "weighted_expected_cost_total": 194108.50839147333,
+        "weighted_alert_rate": 0.6224140993365771,
+        "weighted_fpr_legit": 0.6100005848090014,
+        "weighted_recall": 0.9666666666666665,
+        "weighted_tokens_per_1k_cases": 650000.0,
+        "weighted_llm_calls_per_case": 1.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 138.43873893994464,
+        "latency_ms_p95": 177.9093054854635,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.14738104108104447,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 0.8044780483399375,
+        "delta_cost_vs_ref": {
+          "delta": 0.4069436886984792,
+          "ci95": [
+            0.4069436886984792,
+            0.4069436886984792
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": 0.1633869565708222,
+          "ci95": [
+            0.1633869565708222,
+            0.1633869565708222
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.4563592868237759,
+        "delta_pr_auc": -0.11578136032031172
+      },
+      "minus_risk_evaluator": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 88581.0,
+        "weighted_expected_cost_per_case": 3.909509586502749,
+        "weighted_expected_cost_total": 346308.268682,
+        "weighted_alert_rate": 0.03844661947821768,
+        "weighted_fpr_legit": 0.02000035088540083,
+        "weighted_recall": 0.5499999999999998,
+        "weighted_tokens_per_1k_cases": 774130.7579127202,
+        "weighted_llm_calls_per_case": 1.3103268947818005,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 210.19246625110137,
+        "latency_ms_p95": 269.32443549595905,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.03844661947821768,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 0.5443140176787348,
+        "delta_cost_vs_ref": {
+          "delta": 2.1251424027627444,
+          "ci95": [
+            2.1251424027627444,
+            2.1251424027627444
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": -0.4205805232875372,
+          "ci95": [
+            -0.4205805232875372,
+            -0.4205805232875372
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.5721406471440876,
+        "delta_pr_auc": 0.0
+      }
+    }
+  },
+  "paysim_with_balances": {
+    "reference": "full",
+    "systems": {
+      "full": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 29.48585033743987,
+        "weighted_expected_cost_total": 28180924.544906136,
+        "weighted_alert_rate": 1.0,
+        "weighted_fpr_legit": 1.0,
+        "weighted_recall": 1.0,
+        "weighted_tokens_per_1k_cases": 1049999.9999999998,
+        "weighted_llm_calls_per_case": 2.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 238.74525670164832,
+        "latency_ms_p95": 280.1836482187786,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.9974825127509738,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "pr_auc_of_p_fraud": 0.006985757886379843
+      },
+      "minus_behavior_evidence": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 29.48585033743987,
+        "weighted_expected_cost_total": 28180924.544906136,
+        "weighted_alert_rate": 1.0,
+        "weighted_fpr_legit": 1.0,
+        "weighted_recall": 1.0,
+        "weighted_tokens_per_1k_cases": 1049999.9999999998,
+        "weighted_llm_calls_per_case": 2.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 239.0384622954743,
+        "latency_ms_p95": 281.4957695431129,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.9974825127509738,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 1.0,
+        "delta_cost_vs_ref": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "excludes_zero": false,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "excludes_zero": false,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.006985757886379843,
+        "delta_pr_auc": 0.0
+      },
+      "minus_graph_evidence": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 29.48585033743987,
+        "weighted_expected_cost_total": 28180924.544906136,
+        "weighted_alert_rate": 1.0,
+        "weighted_fpr_legit": 1.0,
+        "weighted_recall": 1.0,
+        "weighted_tokens_per_1k_cases": 649999.9999999999,
+        "weighted_llm_calls_per_case": 1.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 140.7065342778737,
+        "latency_ms_p95": 180.6226836246996,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.9974825127509738,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 1.0,
+        "delta_cost_vs_ref": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "excludes_zero": false,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "excludes_zero": false,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.006985757886379843,
+        "delta_pr_auc": 0.0
+      },
+      "minus_risk_evaluator": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 349.8593434022781,
+        "weighted_expected_cost_total": 334375968.3006669,
+        "weighted_alert_rate": 0.5767691487818216,
+        "weighted_fpr_legit": 0.5749999684785875,
+        "weighted_recall": 0.9966666666666666,
+        "weighted_tokens_per_1k_cases": 1049999.9999999998,
+        "weighted_llm_calls_per_case": 2.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 238.74525670164832,
+        "latency_ms_p95": 280.1836482187786,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.5767691487818216,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 0.0,
+        "delta_cost_vs_ref": {
+          "delta": 320.37349306483827,
+          "ci95": [
+            320.37349306483827,
+            320.37349306483827
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": -0.4232308512181784,
+          "ci95": [
+            -0.4232308512181784,
+            -0.4232308512181784
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.006985757886379843,
+        "delta_pr_auc": 0.0
+      }
+    }
+  },
+  "paysim_without_balances": {
+    "reference": "full",
+    "systems": {
+      "full": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 30.521559061962908,
+        "weighted_expected_cost_total": 29170796.94411668,
+        "weighted_alert_rate": 0.6512585064619816,
+        "weighted_fpr_legit": 0.6499998003643875,
+        "weighted_recall": 0.9500000000000001,
+        "weighted_tokens_per_1k_cases": 679219.5804176292,
+        "weighted_llm_calls_per_case": 1.073048951044073,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 142.81878290587116,
+        "latency_ms_p95": 250.2770751872148,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.6512445208479817,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "pr_auc_of_p_fraud": 0.06498063735685611
+      },
+      "minus_behavior_evidence": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 30.916430121749347,
+        "weighted_expected_cost_total": 29548192.59028121,
+        "weighted_alert_rate": 0.6562515241180344,
+        "weighted_fpr_legit": 0.6549998108715251,
+        "weighted_recall": 0.9533333333333335,
+        "weighted_tokens_per_1k_cases": 1049999.9999999998,
+        "weighted_llm_calls_per_case": 2.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 239.1300136807528,
+        "latency_ms_p95": 279.83797933622424,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.6537340368690082,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 0.9401259437673686,
+        "delta_cost_vs_ref": {
+          "delta": 0.3948710597864391,
+          "ci95": [
+            0.3948710597864391,
+            0.3948710597864391
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": 0.004993017656052867,
+          "ci95": [
+            0.004993017656052867,
+            0.004993017656052867
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.03989765991086296,
+        "delta_pr_auc": -0.025082977445993145
+      },
+      "minus_graph_evidence": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 31.790465191097205,
+        "weighted_expected_cost_total": 30383546.363600012,
+        "weighted_alert_rate": 0.6562515241180344,
+        "weighted_fpr_legit": 0.6549998108715251,
+        "weighted_recall": 0.9533333333333335,
+        "weighted_tokens_per_1k_cases": 649999.9999999999,
+        "weighted_llm_calls_per_case": 1.0,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 140.74742832428254,
+        "latency_ms_p95": 181.01387002245397,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.6562235528900346,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 0.9026574480195532,
+        "delta_cost_vs_ref": {
+          "delta": 1.2689061291342973,
+          "ci95": [
+            1.2689061291342973,
+            1.2689061291342973
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": 0.004993017656052867,
+          "ci95": [
+            0.004993017656052867,
+            0.004993017656052867
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.07849677181711437,
+        "delta_pr_auc": 0.013516134460258261
+      },
+      "minus_risk_evaluator": {
+        "n": 700,
+        "n_errors": 0,
+        "estimated_population": 955744.0000000001,
+        "weighted_expected_cost_per_case": 5900.1821115082585,
+        "weighted_expected_cost_total": 5639063651.98135,
+        "weighted_alert_rate": 0.05535661223089027,
+        "weighted_fpr_legit": 0.05499997898572501,
+        "weighted_recall": 0.14000000000000007,
+        "weighted_tokens_per_1k_cases": 679219.5804176292,
+        "weighted_llm_calls_per_case": 1.073048951044073,
+        "weighted_llm_cost_per_1k_cases": 0.0,
+        "latency_ms_p50": 142.81878290587116,
+        "latency_ms_p95": 250.2770751872148,
+        "degraded_rate": 0.0,
+        "human_escalation_rate": 0.05535661223089027,
+        "backtrack_rate": 0.0,
+        "faithfulness": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R3": 1.0,
+          "R4": 1.0,
+          "R5": 1.0,
+          "score": 1.0
+        },
+        "override_rate": 0.0,
+        "action_agreement_with_ref": 0.3487414935380185,
+        "delta_cost_vs_ref": {
+          "delta": 5869.660552446296,
+          "ci95": [
+            5869.660552446296,
+            5869.660552446296
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "delta_alert_rate_vs_ref": {
+          "delta": -0.5959018942310913,
+          "ci95": [
+            -0.5959018942310913,
+            -0.5959018942310913
+          ],
+          "excludes_zero": true,
+          "n_boot_valid": 500,
+          "n_blocks": 1
+        },
+        "pr_auc_of_p_fraud": 0.06498063735685611,
+        "delta_pr_auc": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "git_commit": "0c63d19",
+  "model_version": "fusion_v1",
+  "prompt_version": "v1",
+  "cost_matrix_version": "v1",
+  "seed": 42,
+  "llm_mode": "fake",
+  "paysim": {
+    "status": "ok",
+    "synthetic": true,
+    "onset": 378,
+    "systems": {
+      "frozen": {
+        "time_to_detect": null,
+        "T1_recall_at_90_precision": 0.06684027777777778,
+        "T2_recall_at_90_precision": 0.06961259079903148,
+        "T1_recall_at_T0_threshold": 0.0,
+        "T2_recall_at_T0_threshold": 0.0,
+        "T1_fpr_legit": 0.0,
+        "T2_fpr_legit": 0.0
+      },
+      "memory_only": {
+        "time_to_detect": null,
+        "T1_recall_at_90_precision": 0.06712962962962964,
+        "T2_recall_at_90_precision": 0.07082324455205811,
+        "T1_recall_at_T0_threshold": 0.0,
+        "T2_recall_at_T0_threshold": 0.0,
+        "T1_fpr_legit": 0.0,
+        "T2_fpr_legit": 0.0
+      },
+      "memory_plus_retrain": {
+        "time_to_detect": null,
+        "T1_recall_at_90_precision": 0.06712962962962964,
+        "T2_recall_at_90_precision": 0.07082324455205811,
+        "T1_recall_at_T0_threshold": 0.0,
+        "T2_recall_at_T0_threshold": 0.0,
+        "T1_fpr_legit": 0.0,
+        "T2_fpr_legit": 0.0
+      }
+    },
+    "retrain_cycles": [
+      {
+        "t_week": 378.0,
+        "status": "skipped"
+      },
+      {
+        "t_week": 546.0,
+        "status": "skipped"
+      },
+      {
+        "t_week": 714.0,
+        "status": "rejected",
+        "reason": "rejected: delta_pr_auc=-0.1378 < -0.005"
+      },
+      {
+        "t_week": 882.0,
+        "status": "rejected",
+        "reason": "rejected: delta_pr_auc=-0.1508 < -0.005"
+      }
+    ],
+    "calibrated_champion": false
+  },
+  "ieee": {
+    "status": "ok",
+    "synthetic": true,
+    "onset": 14901898,
+    "systems": {
+      "frozen": {
+        "time_to_detect": null,
+        "T0_recall_at_90_precision": 0.2190082644628099,
+        "T1_recall_at_90_precision": 0.24013157894736842,
+        "T2_recall_at_90_precision": 0.0691588785046729,
+        "T0_recall_at_T0_threshold": 0.2190082644628099,
+        "T1_recall_at_T0_threshold": 0.1787280701754386,
+        "T2_recall_at_T0_threshold": 0.19439252336448598,
+        "T0_fpr_legit": 0.0008061749571183533,
+        "T1_fpr_legit": 0.0007654836464857342,
+        "T2_fpr_legit": 0.0014811350171499843
+      },
+      "memory_only": {
+        "time_to_detect": null,
+        "T0_recall_at_90_precision": 0.2190082644628099,
+        "T1_recall_at_90_precision": 0.24013157894736842,
+        "T2_recall_at_90_precision": 0.0691588785046729,
+        "T0_recall_at_T0_threshold": 0.2190082644628099,
+        "T1_recall_at_T0_threshold": 0.1787280701754386,
+        "T2_recall_at_T0_threshold": 0.19439252336448598,
+        "T0_fpr_legit": 0.0008061749571183533,
+        "T1_fpr_legit": 0.0007654836464857342,
+        "T2_fpr_legit": 0.0014811350171499843
+      },
+      "memory_plus_retrain": {
+        "time_to_detect": null,
+        "T0_recall_at_90_precision": 0.2190082644628099,
+        "T1_recall_at_90_precision": 0.02631578947368421,
+        "T2_recall_at_90_precision": 0.024299065420560748,
+        "T0_recall_at_T0_threshold": 0.2190082644628099,
+        "T1_recall_at_T0_threshold": 0.20833333333333334,
+        "T2_recall_at_T0_threshold": 0.205607476635514,
+        "T0_fpr_legit": 0.0008061749571183533,
+        "T1_fpr_legit": 0.0020876826722338203,
+        "T2_fpr_legit": 0.0020268163392578734
+      }
+    },
+    "retrain_cycles": [
+      {
+        "t_week": 14901898.0,
+        "status": "promoted",
+        "reason": "promoted: delta_pr_auc=0.0792, cost 63812.38 -> 37850.24"
+      },
+      {
+        "t_week": 15506698.0,
+        "status": "promoted",
+        "reason": "promoted: delta_pr_auc=0.1505, cost 67786.75 -> 36597.65"
+      },
+      {
+        "t_week": 16111498.0,
+        "status": "promoted",
+        "reason": "promoted: delta_pr_auc=0.1983, cost 95604.83 -> 61979.02"
+      }
+    ],
+    "calibrated_champion": false
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "git_commit": "0c63d19",
+  "model_version": "fusion_v1",
+  "prompt_version": "v1",
+  "cost_matrix_version": "v1",
+  "seed": 42,
+  "llm_mode": "fake",
+  "n_questions": 10,
+  "rows": [
+    {
+      "q": 1,
+      "question": "How many transactions are in the extract?",
+      "fixed_supported": true,
+      "fixed_correct": true,
+      "fixed_latency_ms": 0.01,
+      "code_correct": true,
+      "code_latency_ms": 3237.0
+    },
+    {
+      "q": 2,
+      "question": "How many transactions are fraud?",
+      "fixed_supported": true,
+      "fixed_correct": true,
+      "fixed_latency_ms": 39.6,
+      "code_correct": true,
+      "code_latency_ms": 3196.0
+    },
+    {
+      "q": 3,
+      "question": "What is the fraud rate?",
+      "fixed_supported": true,
+      "fixed_correct": true,
+      "fixed_latency_ms": 4.78,
+      "code_correct": true,
+      "code_latency_ms": 3120.0
+    },
+    {
+      "q": 4,
+      "question": "What is the mean amount of fraud transactions?",
+      "fixed_supported": true,
+      "fixed_correct": true,
+      "fixed_latency_ms": 2.36,
+      "code_correct": true,
+      "code_latency_ms": 3506.0
+    },
+    {
+      "q": 5,
+      "question": "What is the total TRANSFER amount?",
+      "fixed_supported": true,
+      "fixed_correct": true,
+      "fixed_latency_ms": 3.93,
+      "code_correct": true,
+      "code_latency_ms": 3322.0
+    },
+    {
+      "q": 6,
+      "question": "What is the maximum amount?",
+      "fixed_supported": true,
+      "fixed_correct": true,
+      "fixed_latency_ms": 0.35,
+      "code_correct": true,
+      "code_latency_ms": 2789.0
+    },
+    {
+      "q": 7,
+      "question": "How many distinct origin accounts?",
+      "fixed_supported": false,
+      "fixed_correct": false,
+      "fixed_latency_ms": 0.0,
+      "code_correct": true,
+      "code_latency_ms": 2827.0
+    },
+    {
+      "q": 8,
+      "question": "How many fraud CASH_OUT transactions?",
+      "fixed_supported": true,
+      "fixed_correct": true,
+      "fixed_latency_ms": 15.46,
+      "code_correct": true,
+      "code_latency_ms": 3188.0
+    },
+    {
+      "q": 9,
+      "question": "What is the 95th percentile of amount?",
+      "fixed_supported": false,
+      "fixed_correct": false,
+      "fixed_latency_ms": 0.0,
+      "code_correct": true,
+      "code_latency_ms": 3229.0
+    },
+    {
+      "q": 10,
+      "question": "What share of the top-1% amounts is fraud?",
+      "fixed_supported": false,
+      "fixed_correct": false,
+      "fixed_latency_ms": 0.0,
+      "code_correct": true,
+      "code_latency_ms": 3301.0
+    }
+  ],
+  "fixed_accuracy": "7/10",
+  "code_accuracy": "10/10",
+  "median_latency_ms": {
+    "fixed": 1.36,
+    "code": 3213.0
+  },
+  "caveat": "No live LLM: llm_calls/tokens are protocol estimates; code latency includes container start-up; analytics only, never a Decision."
+}

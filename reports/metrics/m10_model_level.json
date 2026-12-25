@@ -1,0 +1,97 @@
+{
+  "git_commit": "0c63d19",
+  "model_version": "fusion_v1",
+  "prompt_version": "v1",
+  "cost_matrix_version": "v1",
+  "seed": 42,
+  "llm_mode": "fake",
+  "rows": [
+    {
+      "file": "m1_baseline_ieee.json",
+      "pr_auc": 0.49564056050963556,
+      "recall_at_90_precision": 0.2961401232565683,
+      "recall_at_1pct_fpr": 0.4401556925072981,
+      "alert_rate": 0.18379787990652624,
+      "fpr_legit": 0.16205057428243935,
+      "expected_cost": 162966.688,
+      "brier": 0.022978872218572158,
+      "new_entities_pr_auc": 0.5009075921253178
+    },
+    {
+      "file": "m1_baseline_paysim_with_balances.json",
+      "pr_auc": 0.9995033394933666,
+      "recall_at_90_precision": 0.9995012468827931,
+      "recall_at_1pct_fpr": 0.9995012468827931,
+      "alert_rate": 0.0041935915893795825,
+      "fpr_legit": 0.0,
+      "expected_cost": 752949.3,
+      "brier": 2.092610573542706e-06,
+      "new_entities_pr_auc": 0.99950184663628
+    },
+    {
+      "file": "m1_baseline_paysim_without_balances.json",
+      "pr_auc": 0.28753501414935956,
+      "recall_at_90_precision": 0.228927680798005,
+      "recall_at_1pct_fpr": 0.5124688279301746,
+      "alert_rate": 0.4265964526065557,
+      "fpr_legit": 0.42418154652455414,
+      "expected_cost": 2019603.63,
+      "brier": 0.003955849699633148,
+      "new_entities_pr_auc": 0.28678220056149917
+    },
+    {
+      "file": "m1_columns.json",
+      "status": "unparsed (no top-level test.pr_auc)"
+    },
+    {
+      "file": "m1_paysim_isflaggedfraud_rule.json",
+      "status": "unparsed (no top-level test.pr_auc)"
+    },
+    {
+      "file": "m2_behavior_ieee.json",
+      "pr_auc": 0.4937467176469884,
+      "recall_at_90_precision": 0.28543626337982486,
+      "recall_at_1pct_fpr": 0.3924748621472592,
+      "alert_rate": 0.19063907609984082,
+      "fpr_legit": 0.16909167465905636,
+      "expected_cost": 162984.162,
+      "brier": 0.022966184470044285,
+      "new_entities_pr_auc": 0.5129438392718441
+    },
+    {
+      "file": "m2_behavior_paysim_with_balances.json",
+      "pr_auc": 0.9995033394933666,
+      "recall_at_90_precision": 0.9995012468827931,
+      "recall_at_1pct_fpr": 0.9995012468827931,
+      "alert_rate": 0.0041935915893795825,
+      "fpr_legit": 0.0,
+      "expected_cost": 752949.3,
+      "brier": 2.092610573542706e-06,
+      "new_entities_pr_auc": 0.99950184663628
+    },
+    {
+      "file": "m2_behavior_paysim_without_balances.json",
+      "pr_auc": 0.40875992453819077,
+      "recall_at_90_precision": 0.4014962593516209,
+      "recall_at_1pct_fpr": 0.7384039900249376,
+      "alert_rate": 0.35612988415307867,
+      "fpr_legit": 0.35341807689963795,
+      "expected_cost": 1691326.69,
+      "brier": 0.0033988014755670782,
+      "new_entities_pr_auc": 0.40811941979357524
+    },
+    {
+      "file": "m5_fusion_ieee.json",
+      "status": "unparsed (no top-level test.pr_auc)"
+    },
+    {
+      "file": "m5_fusion_paysim_with_balances.json",
+      "status": "unparsed (no top-level test.pr_auc)"
+    },
+    {
+      "file": "m5_fusion_paysim_without_balances.json",
+      "status": "unparsed (no top-level test.pr_auc)"
+    }
+  ],
+  "note": "consolidation of m1/m2/m5 JSONs; PaySim rows are synthetic"
+}

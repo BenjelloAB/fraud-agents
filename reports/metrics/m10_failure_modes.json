@@ -1,0 +1,24 @@
+{
+  "git_commit": "0c63d19",
+  "model_version": "fusion_v1",
+  "prompt_version": "v1",
+  "cost_matrix_version": "v1",
+  "seed": 42,
+  "llm_mode": "fake",
+  "neo4j_outage": {
+    "status": "skipped",
+    "reason": "no records (needs fault-injected replay)"
+  },
+  "llm_timeout": {
+    "status": "skipped",
+    "reason": "no records (needs fault-injected replay)"
+  },
+  "malformed_json_output": {
+    "status": "skipped",
+    "reason": "no records (needs fault-injected replay)"
+  },
+  "repeated_identical_tool_call": {
+    "status": "skipped",
+    "reason": "no records (needs fault-injected replay)"
+  }
+}
