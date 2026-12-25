@@ -173,7 +173,7 @@ class OpenAICompatibleClient(BaseLLMClient):
     def _post(self, messages: list[dict], temperature: float, timeout_s: float) -> tuple[str, int, int]:
         body = json.dumps({"model": self.model, "messages": messages, "temperature": temperature,
                            "response_format": {"type": "json_object"}}).encode()
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "User-Agent": "fraud-agents/1.0"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
         req = urllib.request.Request(f"{self.base_url}/chat/completions", data=body, headers=headers, method="POST")

@@ -1,0 +1,19 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "schema": "Plan",
+  "llm_mode": "live",
+  "dataset": "ieee",
+  "n_cases": 30,
+  "n_valid_json": 30,
+  "schema_validity_rate": 1.0,
+  "n_errors": 0,
+  "n_rate_limit_429": 0,
+  "latency_ms_p50": 882.4,
+  "latency_ms_p95": 1237.5,
+  "tokens_in_total": 14060,
+  "tokens_out_total": 18597,
+  "action_agreement_vs_fake_n": 0,
+  "action_agreement_vs_fake_rate": null,
+  "note": "Live subset complementing full stratified llm_mode=fake benchmark (N=700/tag)."
+}
