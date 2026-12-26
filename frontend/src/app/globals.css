@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RGB channel triplets generated from the hex values in UI_SPEC 1.3 to 1.5 */
+:root {
+  color-scheme: light;
+  --bg-canvas: 243 246 248;
+  --bg-surface: 255 255 255;
+  --bg-elevated: 255 255 255;
+  --bg-hover: 233 239 243;
+  --border-subtle: 217 226 232;
+  --border-default: 183 197 207;
+  --border-control: 111 133 149;
+  --ring-focus: 36 87 214;
+  --text-primary: 15 30 39;
+  --text-secondary: 59 77 90;
+  --text-muted: 86 104 119;
+  --text-inverted: 255 255 255;
+  --approve: 23 121 79;
+  --approve-tint: 227 239 234;
+  --challenge: 11 110 153;
+  --challenge-tint: 226 238 243;
+  --hold: 166 75 0;
+  --hold-tint: 244 233 224;
+  --block: 179 34 43;
+  --block-tint: 246 228 230;
+  --pending: 74 75 199;
+  --pending-tint: 233 233 248;
+  --degraded: 79 95 109;
+  --degraded-tint: 234 236 237;
+  --overridden: 154 42 166;
+  --overridden-tint: 243 229 244;
+  --synthetic: 122 92 0;
+  --synthetic-tint: 239 235 224;
+  --live: 10 111 88;
+  --live-tint: 226 238 235;
+  --fake: 59 77 90;
+  --fake-tint: 231 234 235;
+  --guardrail: 179 34 43;
+  --guardrail-tint: 246 228 230;
+  --s1: 0 114 178;
+  --s2: 179 107 0;
+  --s3: 0 122 85;
+  --s4: 181 66 127;
+  --s5: 91 75 209;
+  --s6: 138 123 0;
+  --s7: 194 65 12;
+  --s8: 94 110 123;
+  --shadow-pop: 0 8px 24px rgb(15 30 39 / .14), 0 0 0 1px rgb(15 30 39 / .06);
+  --shadow-card: 0 1px 0 rgb(15 30 39 / .04);
+}
+.dark {
+  color-scheme: dark;
+  --bg-canvas: 14 26 34;
+  --bg-surface: 20 35 45;
+  --bg-elevated: 27 45 57;
+  --bg-hover: 34 54 68;
+  --border-subtle: 34 52 63;
+  --border-default: 51 80 95;
+  --border-control: 92 122 140;
+  --ring-focus: 201 215 255;
+  --text-primary: 232 240 245;
+  --text-secondary: 180 197 209;
+  --text-muted: 140 160 175;
+  --text-inverted: 14 26 34;
+  --approve: 76 195 138;
+  --approve-tint: 29 61 60;
+  --challenge: 91 192 235;
+  --challenge-tint: 31 60 75;
+  --hold: 245 158 75;
+  --hold-tint: 56 55 50;
+  --block: 255 122 127;
+  --block-tint: 58 49 58;
+  --pending: 165 166 255;
+  --pending-tint: 43 56 79;
+  --degraded: 169 182 194;
+  --degraded-tint: 44 59 69;
+  --overridden: 224 140 235;
+  --overridden-tint: 53 52 75;
+  --synthetic: 240 210 107;
+  --synthetic-tint: 55 63 55;
+  --live: 94 224 192;
+  --live-tint: 32 65 69;
+  --fake: 180 197 209;
+  --fake-tint: 46 61 71;
+  --guardrail: 255 122 127;
+  --guardrail-tint: 58 49 58;
+  --s1: 86 180 233;
+  --s2: 230 159 0;
+  --s3: 53 196 141;
+  --s4: 229 138 184;
+  --s5: 184 169 255;
+  --s6: 240 228 66;
+  --s7: 255 122 89;
+  --s8: 159 176 189;
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / .45);
+  --shadow-card: none;
+}
+
+html[data-density="projector"] { font-size: 125%; }
+html[data-density="projector"] tbody tr { height: 2rem; }      /* 40px */
+html[data-density="projector"] .recharts-cartesian-axis-tick text { font-size: 14px; }
+
+@layer base {
+  * { border-color: rgb(var(--border-subtle)); }
+  body { @apply bg-canvas font-sans text-sm leading-5 text-text-primary antialiased; font-feature-settings: "cv11", "ss01"; }
+  tbody tr { height: 2.25rem; }
+  :focus-visible { outline: 2px solid rgb(var(--ring-focus)); outline-offset: 2px; }
+  dialog { @apply m-auto rounded-lg border bg-elevated p-0 text-text-primary shadow-pop; }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+}
+
+@layer components {
+  .stripes { background-image: repeating-linear-gradient(45deg, rgb(var(--synthetic) / .14) 0 1px, transparent 1px 6px); }
+  .btn { @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-2 rounded-md border border-border-control px-3 text-[0.8125rem] font-medium transition-colors duration-[120ms] ease-linear hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50; }
+  .skeleton { @apply rounded bg-hover; }
+}
+
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+.badge-tick { animation: badge-tick 200ms ease-out; }
+.cite-pulse { animation: cite-pulse 1.2s ease-out; }
+.drawer-in { animation: drawer-in 180ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes pulse-dot { 50% { opacity: .35; } }
+@keyframes badge-tick { 50% { transform: scale(1.15); } }
+@keyframes cite-pulse { 0%, 70% { outline: 2px solid rgb(var(--ring-focus)); outline-offset: 2px; } 100% { outline-color: transparent; } }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; }
+}
