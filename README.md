@@ -111,15 +111,3 @@ Errors are `{"error": {"type", "message", "details?"}}`, without stack traces.
 | `/eval` | evaluation and ablations |
 | `/drift` | drift and memory |
 
-## Limitations
-
-- One uvicorn worker (SQLite, in-process lock).
-- Only write routes are authenticated. `POST /decide` and all reads are open: do not expose the API publicly,
-  least of all with `LLM_MODE=live`, where anyone could spend your quota.
-- `/cases` lists only cases decided through this API.
-- Analyst labels: `approved` → fraud; `rejected` with `APPROVE` → legitimate; other outcomes record none.
-  The label delay is assumed to be 1 h (IEEE) or 1 step (PaySim).
-- Memory retrieval in the API is an exact match on entity, counterparty or component.
-- The default `prescreen_fn` is a conservative placeholder; inject a train-split one for real use.
-- `guard_band.upper_bound` and the live Neo4j query rest on assumptions about the decision rule and graph
-  schema (see comments in `src/api/app.py`). Verify both before relying on them.
