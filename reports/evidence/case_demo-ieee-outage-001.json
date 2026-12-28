@@ -1,0 +1,163 @@
+﻿{
+    "case_id":  "demo-ieee-outage-001",
+    "dataset":  "ieee",
+    "transaction_id":  "T-demo-ieee-outage-001",
+    "entity_id":  "E-demo-ieee-outage-001",
+    "event_time":  9727440,
+    "decision_time":  9727440,
+    "label_time":  null,
+    "behavior_evidence":  {
+                              "entity_id":  "E-demo-ieee-outage-001",
+                              "has_history":  true,
+                              "velocity_1h":  0,
+                              "velocity_24h":  2,
+                              "velocity_7d":  5,
+                              "amount_zscore":  3.4,
+                              "amount_ratio_to_max":  2.6,
+                              "new_device":  true,
+                              "new_email":  false,
+                              "new_address":  false,
+                              "time_since_last_tx":  null,
+                              "unusual_hour":  true,
+                              "top_shap_features":  [
+                                                        [
+                                                            "velocity_1h",
+                                                            1.42
+                                                        ],
+                                                        [
+                                                            "amount_ratio_to_max",
+                                                            0.81
+                                                        ],
+                                                        [
+                                                            "new_device",
+                                                            0.44
+                                                        ]
+                                                    ],
+                              "anomaly_score":  0.82,
+                              "behavior_prob":  0.63,
+                              "data_quality_flags":  [
+
+                                                     ],
+                              "as_of_time":  9727440
+                          },
+    "graph_evidence":  null,
+    "risk_assessment":  null,
+    "plan":  {
+                 "plan_id":  "plan-demo-ieee-outage-001",
+                 "plan":  [
+                              {
+                                  "step":  1,
+                                  "description":  "Run behavior_analyst",
+                                  "tool":  "behavior_analyst",
+                                  "args":  {
+
+                                           }
+                              },
+                              {
+                                  "step":  2,
+                                  "description":  "Run graph_detector",
+                                  "tool":  "graph_detector",
+                                  "args":  {
+
+                                           }
+                              },
+                              {
+                                  "step":  3,
+                                  "description":  "Run risk_evaluator",
+                                  "tool":  "risk_evaluator",
+                                  "args":  {
+
+                                           }
+                              },
+                              {
+                                  "step":  4,
+                                  "description":  "Run arbiter_decide",
+                                  "tool":  "arbiter_decide",
+                                  "args":  {
+
+                                           }
+                              }
+                          ]
+             },
+    "decision":  {
+                     "action":  "HOLD",
+                     "cited_evidence_fields":  [
+                                                   "top_shap_features"
+                                               ],
+                     "justification":  "Action HOLD set by deterministic policy. Risk assessment is not available. Main drivers: velocity_1h, amount_ratio_to_max, new_device. Graph evidence is not available. The case ran in degraded mode.",
+                     "override_flag":  false,
+                     "override_reason":  null,
+                     "human_required":  true,
+                     "human_outcome":  null,
+                     "status":  "pending_human",
+                     "prompt_version":  "decider_v1",
+                     "plan_id":  "plan-demo-ieee-outage-001",
+                     "trace_id":  "5ff4f52d7f7253d48a543bf220d00aca"
+                 },
+    "analyst_label":  null,
+    "model_version":  "fusion_v1",
+    "prompt_version":  "decider_v1",
+    "case":  {
+                 "case_id":  "demo-ieee-outage-001",
+                 "dataset":  "ieee",
+                 "transaction_id":  "T-demo-ieee-outage-001",
+                 "entity_id":  "E-demo-ieee-outage-001",
+                 "counterparty_id":  null,
+                 "amount":  910.0,
+                 "event_time":  9727440,
+                 "snapshot_id":  "S005",
+                 "normalized_categoricals":  {
+                                                 "ProductCD":  "W",
+                                                 "DeviceType":  "mobile"
+                                             },
+                 "raw_features_ref":  null,
+                 "untrusted_free_text":  {
+
+                                         }
+             },
+    "tag":  "ieee",
+    "first_try_plan_valid":  true,
+    "routing_path":  [
+                         "node_plan",
+                         "arbiter_router",
+                         "node_behavior",
+                         "arbiter_router",
+                         "node_graph",
+                         "arbiter_router",
+                         "node_failsafe",
+                         "node_flag_pending",
+                         "node_human_interrupt"
+                     ],
+    "llm_calls":  0,
+    "total_tokens":  0,
+    "backtrack_count":  0,
+    "degraded":  true,
+    "degraded_reason":  "tool_error:graph_detector",
+    "faithfulness":  {
+                         "R1":  1,
+                         "R2":  1,
+                         "R3":  1,
+                         "R4":  1,
+                         "R5":  1,
+                         "score":  1.0,
+                         "failures":  [
+
+                                      ]
+                     },
+    "analyst_note":  null,
+    "similar_cases":  null,
+    "proposed_action":  null,
+    "guard_band":  {
+                       "inside":  true,
+                       "reason":  "fail-safe policy chose the action",
+                       "upper_bound":  null
+                   },
+    "tool_errors":  [
+                        {
+                            "tool":  "graph_detector",
+                            "error_type":  "Neo4jUnavailable",
+                            "message":  "Simulated outage for the demo",
+                            "retryable":  true
+                        }
+                    ]
+}
