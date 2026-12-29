@@ -27,7 +27,12 @@ export default function EvalPage() {
   const { setView } = useShell();
   useEffect(() => {
     const m = summary?.m10_system_level;
-    if (m) setView({ llmMode: m.llm_mode, provenance: m });
+    if (m) {
+  const prov = Object.fromEntries(
+    Object.entries(m).filter(([, v]) => v !== null && typeof v !== "object")
+  );
+  setView({ llmMode: m.llm_mode, provenance: prov });
+}
     return () => setView({});
   }, [summary, setView]);
   useEffect(() => { api.metricsSummary().then(setSummary).catch((e: Error) => setError(e.message)); }, []);
